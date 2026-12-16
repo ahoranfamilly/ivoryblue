@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ivoryblue — maison de chocolat
 
-## Getting Started
+Site e-commerce haut de gamme : vitrine immersive, catalogue filtrable, fiches produits, favoris, panier et prise de commande.
 
-First, run the development server:
+- **Next.js 16** (App Router, Cache Components, TypeScript) et **Tailwind CSS 4**
+- **GSAP** (ScrollTrigger, SplitText) pour les animations au défilement, **Lenis** pour le défilement amorti, **Motion** pour les panneaux et les micro-interactions
+- **View Transitions** de React pour les transitions entre les pages (l'image produit se transforme de la carte à la fiche)
+- **Zustand** pour le panier et les favoris, enregistrés dans le navigateur
+- **Zod** pour valider les commandes et les messages côté serveur
+
+## Démarrer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variable d'environnement facultative : `NEXT_PUBLIC_SITE_URL` (adresse publique du site, utilisée pour le SEO, le sitemap et les données structurées).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                    Pages (App Router)
+    page.tsx              Accueil
+    notre-histoire/       Histoire et valeurs
+    collections/          Les 4 collections, puis une page par collection
+    boutique/             Catalogue filtrable, puis fiche produit /boutique/[slug]
+    experience/           Fabrication et visites de l'atelier
+    galerie/              Mur d'images et visionneuse plein écran
+    contact/              Coordonnées et formulaire
+    favoris/ panier/ commande/
+    api/commandes         Enregistre une commande (prix recalculés côté serveur)
+    api/contact           Reçoit les messages du formulaire
+    sitemap.ts robots.ts  Référencement
+  config/site.ts          Nom, coordonnées, frais de port : à modifier ici
+  data/                   Catalogue (produits, collections, galerie)
+  lib/catalog.ts          Accès au catalogue (fonctions asynchrones, prêtes pour un CMS ou une base)
+  lib/commerce/           Types, validation, commandes, paiement
+  store/                  Panier, favoris, état de l'interface
+  components/
+    layout/               En-tête, menu mobile, pied de page, logo
+    motion/               Défilement amorti, révélations de titres, parallaxe, zoom, transitions de page
+    home/                 Sections de la page d'accueil
+    commerce/             Cartes produits, panier, recherche, filtres, galerie produit
+    pages/                Composants propres aux pages intérieures
+    ui/                   Boutons, champs, accordéons, icônes
+```
 
-## Learn More
+### Direction artistique
 
-To learn more about Next.js, take a look at the following resources:
+| Rôle | Valeur |
+| --- | --- |
+| Ivoire (fond) | `#f6f1e7` |
+| Crème (surfaces) | `#ede4d3` |
+| Cacao (texte) | `#3a2418` |
+| Ganache (sections sombres) | `#150d09` |
+| Or (touches) | `#b48c56`, `#85642f` pour le texte |
+| Bleu Ivoryblue (logo, focus clavier) | `#263752` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Typographies : **Bodoni Moda** (titres, contraste fin des didones) et **Jost** (texte courant). Les jetons sont définis dans `src/app/globals.css`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Intégrations à brancher
 
-## Deploy on Vercel
+Le site est fonctionnel de bout en bout, mais trois points dépendent de services externes :
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Paiement en ligne** — `src/lib/commerce/payment.ts`. Aucun prestataire n'est branché : les commandes sont enregistrées au statut « en attente de paiement » et le client en est informé. Implémentez `PaymentProvider` (Stripe, Adyen, PayPlug, Mollie…) et renvoyez-le dans `getPaymentProvider()` : la page de commande redirigera automatiquement vers la page de paiement du prestataire. Ajoutez ensuite un webhook (`src/app/api/paiement/webhook/route.ts`) pour passer la commande au statut « payée ».
+2. **Stockage des commandes** — `src/lib/commerce/orders.ts`. Les commandes sont gardées en mémoire (perdues au redémarrage). Remplacez `memoryRepository` par une implémentation base de données.
+3. **Envoi des e-mails** — `src/app/api/contact/route.ts`. Les messages sont validés et journalisés ; branchez un service d'envoi (Resend, Brevo, Postmark…).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contenus à remplacer
+
+Les textes (histoire, dates, adresse, prix, recettes) sont des contenus de démonstration rédigés pour la maquette : remplacez-les par les vôtres dans `src/config/site.ts`, `src/data/` et les pages concernées.
+
+## Images
+
+Les photographies proviennent d'[Unsplash](https://unsplash.com) (licence Unsplash, usage commercial autorisé). Les chocolats détourés et les coffrets ont été produits à partir de ces photographies. Remplacez-les par vos propres prises de vue en gardant les mêmes noms de fichiers dans `public/images/`.
+
+## Accessibilité et performances
+
+- Préférence « réduire les animations » respectée partout (défilement natif, aucune animation décorative, transitions de page désactivées)
+- Navigation au clavier, focus visible, panneaux modaux avec focus piégé et fermeture par Échap
+- Images servies en AVIF/WebP aux bonnes dimensions par `next/image`, image principale préchargée
+- Pages statiques pré-rendues, données structurées `Product` et `Organization`
