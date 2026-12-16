@@ -10,7 +10,7 @@ import { ComingSoon } from "@/components/commerce/ComingSoon";
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Tablettes de chocolat noir, tablettes vegan au lait de cajou et cafés en capsules Ivoryblue. Filtrez par collection ou par type.",
+    "Tablettes de chocolat noir, tablettes vegan au lait de cajou et cafés Ivoryblue en grains ou moulus. Filtrez par collection ou par type.",
   alternates: { canonical: "/boutique" },
 };
 
@@ -22,7 +22,7 @@ export default async function ShopPage() {
       <PageIntro
         kicker="Boutique"
         title="Nos chocolats et nos cafés"
-        lead="Tablettes et capsules faites en Côte d'Ivoire, livrées chez vous à Abidjan."
+        lead="Tablettes et cafés faits en Côte d'Ivoire, livrées chez vous à Abidjan."
         floater={{ src: "/images/cut/tablette-lait.webp", w: 1400, h: 1661 }}
       />
       <div className="container-x">

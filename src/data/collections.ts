@@ -22,10 +22,10 @@ export const collections: Collection[] = [
   {
     slug: "cafes",
     name: "Les cafés",
-    short: "Capsules pure origine",
+    short: "Robusta et Arabusta, grains ou moulu",
     description:
       "Robusta et Arabusta des Montagnes de l'ouest ivoirien, achetés directement aux producteurs et torréfiés artisanalement à Azaguié.",
-    image: "/images/cut/espresso.webp",
+    image: "/images/cut/sachet-arabusta-grains.webp",
     photo: "/images/photo/torrefaction.jpg",
   },
 ];

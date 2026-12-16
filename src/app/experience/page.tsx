@@ -53,8 +53,8 @@ const steps: ProcessStep[] = [
   },
   {
     title: "La tasse",
-    figure: "Capsules et dosettes",
-    text: "Moulu, le café est conditionné en capsules, ou en dosettes d'Arabusta biodégradables qui s'utilisent sans machine.",
+    figure: "Grains ou moulu",
+    text: "Le café part en sachets refermables de 300 g, en grains pour le moudre chez soi ou déjà moulu.",
     image: "/images/photo/espresso.jpg",
     alt: "Espresso servi dans un verre",
   },

@@ -6,7 +6,8 @@ import type { Product } from "@/lib/commerce/types";
  * Noms, compositions et prix repris de la gamme publiée par Ivoryblue
  * (ivorybluecafe.com) et des emballages. Photos des tablettes : paquets
  * Ivoryblue (public/images/cut/paquet-*.webp, détourés, et photo/paquet-*.jpg).
- * Restent en images d'illustration : Koofy et les cafés.
+ * Cafés : sachets de 300 g (public/images/cut/sachet-*.webp). Reste en image
+ * d'illustration : Koofy.
  *
  * Pour ajouter un produit, copiez une entrée existante.
  * - price : prix TTC en francs CFA, nombre entier (ex. 2500 pour 2 500 F CFA).
@@ -19,6 +20,8 @@ const cut = (name: string) => `/images/cut/${name}.webp`;
 const photo = (name: string) => `/images/photo/${name}.jpg`;
 /** Paquet détouré pour la carte, photo d'origine pour la galerie. */
 const paquet = (name: string) => ({ image: cut(`paquet-${name}`), gallery: [photo(`paquet-${name}`)] });
+/** Sachet de café détouré pour la carte, photo d'origine pour la galerie. */
+const sachetCafe = (name: string) => ({ image: cut(`sachet-${name}`), gallery: [photo(`sachet-${name}`)] });
 /** Idem, avec la photo du dos du paquet (composition, date de consommation retirée). */
 const paquetEtDos = (name: string) => ({
   image: cut(`paquet-${name}`),
@@ -33,8 +36,12 @@ const contientCajou = "Contient des noix de cajou (fruits à coque).";
 const tablette = "Tablette de 100 g";
 const aDeguster = "Se déguste idéalement à 17 °C. À conserver au sec, à l'abri de la lumière.";
 const aConserver = "À conserver idéalement à 17 °C, au sec et à l'abri de la lumière.";
-const capsules =
-  "Des grains achetés directement aux producteurs, torréfiés artisanalement à basse température à Azaguié, puis moulus et conditionnés en capsules.";
+const sachet = "Sachet refermable de 300 g";
+const auSec = "Sachet refermable. À tenir au sec.";
+const cafeIvoryblue =
+  "Produit par Augur Industries, à la plantation Paul Braud d'Azaguié, et torréfié en Côte d'Ivoire.";
+const arabusta =
+  "Un mélange subtil de Robusta et d'Arabica : cet hybride aux notes grillées et cacaotées séduit par sa douceur et son corps bien présent.";
 
 export const products: Product[] = [
   // Les noirs
@@ -258,73 +265,63 @@ export const products: Product[] = [
 
   // Les cafés
   {
-    slug: "pur-robusta-man",
-    name: "Pur Robusta Région de Man",
+    slug: "robusta-grains",
+    name: "Robusta en grains",
     collection: "cafes",
     type: "cafe",
-    price: 3500,
-    format: "Black Edition, boîte de 10 capsules",
-    origin: "Région de Man",
-    summary: "Un robusta pure origine des Montagnes de l'ouest ivoirien. Intensité 2 sur 5.",
-    description: `Un robusta pure origine de la région de Man, dans les Montagnes de l'ouest ivoirien. ${capsules}`,
-    notes: ["Robusta", "Pure origine", "Intensité 2/5"],
-    image: cut("espresso"),
-    gallery: [photo("torrefaction"), photo("grains-cafe"), photo("espresso")],
+    price: 6000,
+    format: sachet,
+    origin: "Azaguié, Côte d'Ivoire",
+    summary: "Café gourmet 100 % Robusta, en grains.",
+    description: `Un café 100 % Robusta, vendu en grains pour le moudre au dernier moment. ${cafeIvoryblue}`,
+    notes: ["100 % Robusta", "En grains"],
+    ingredients: "Café en grains.",
+    conservation: auSec,
+    ...sachetCafe("robusta-grains"),
   },
   {
-    slug: "arabusta-man",
-    name: "Arabusta Région de Man",
+    slug: "robusta-moulu",
+    name: "Robusta moulu",
     collection: "cafes",
     type: "cafe",
-    price: 4000,
-    format: "Black Edition, boîte de 10 capsules",
-    origin: "Région de Man",
-    summary: "L'Arabusta, un café né en Côte d'Ivoire, cultivé dans les Montagnes de l'ouest.",
-    description: `L'Arabusta est un hybride mis au point par le Centre national de recherche agronomique (CNRA) de Côte d'Ivoire, longtemps exporté sans être transformé. Nous le torréfions ici. ${capsules}`,
-    notes: ["Arabusta", "Pure origine"],
-    image: cut("espresso"),
-    gallery: [photo("grains-bol"), photo("cappuccino"), photo("torrefaction")],
+    price: 6000,
+    format: sachet,
+    origin: "Azaguié, Côte d'Ivoire",
+    summary: "Café gourmet 100 % Robusta, moulu.",
+    description: `Un café 100 % Robusta, déjà moulu, prêt à infuser. ${cafeIvoryblue}`,
+    notes: ["100 % Robusta", "Moulu"],
+    ingredients: "Café moulu.",
+    conservation: auSec,
+    ...sachetCafe("robusta-moulu"),
   },
   {
-    slug: "robusta-daloa",
-    name: "Robusta Daloa",
+    slug: "arabusta-grains",
+    name: "Arabusta en grains",
     collection: "cafes",
     type: "cafe",
-    price: 4000,
-    format: "Édition limitée, boîte de 10 capsules",
-    origin: "Daloa",
-    summary: "Un robusta de la région de Daloa, en édition limitée.",
-    description: `Une origine proposée en quantité limitée. ${capsules}`,
-    notes: ["Robusta", "Édition limitée"],
-    image: cut("espresso"),
-    gallery: [photo("tasse-bois"), photo("grains-cafe")],
+    price: 8000,
+    format: sachet,
+    origin: "Azaguié, Côte d'Ivoire",
+    summary: "Café gourmet 100 % Arabusta, en grains. Notes grillées et cacaotées.",
+    description: `${arabusta} Vendu en grains, pour le moudre au dernier moment. ${cafeIvoryblue}`,
+    notes: ["100 % Arabusta", "Notes grillées", "Notes cacaotées", "En grains"],
+    ingredients: "Café en grains.",
+    conservation: auSec,
+    ...sachetCafe("arabusta-grains"),
   },
   {
-    slug: "robusta-robaina",
-    name: "Robusta Robaïna",
+    slug: "arabusta-moulu",
+    name: "Arabusta moulu",
     collection: "cafes",
     type: "cafe",
-    price: 3500,
-    format: "Boîte de 10 capsules",
-    origin: "Côte d'Ivoire",
-    summary: "Un robusta ivoirien, l'édition Robaïna.",
-    description: capsules,
-    notes: ["Robusta"],
-    image: cut("espresso"),
-    gallery: [photo("espresso-outils"), photo("grains-bol")],
-  },
-  {
-    slug: "robusta-touba",
-    name: "Robusta Touba",
-    collection: "cafes",
-    type: "cafe",
-    price: 3500,
-    format: "Boîte de 10 capsules",
-    origin: "Touba",
-    summary: "Un robusta de la région de Touba.",
-    description: capsules,
-    notes: ["Robusta"],
-    image: cut("espresso"),
-    gallery: [photo("espresso"), photo("torrefaction")],
+    price: 8000,
+    format: sachet,
+    origin: "Azaguié, Côte d'Ivoire",
+    summary: "Café gourmet 100 % Arabusta, moulu. Notes grillées et cacaotées.",
+    description: `${arabusta} Déjà moulu, prêt à infuser. ${cafeIvoryblue}`,
+    notes: ["100 % Arabusta", "Notes grillées", "Notes cacaotées", "Moulu"],
+    ingredients: "Café moulu.",
+    conservation: auSec,
+    ...sachetCafe("arabusta-moulu"),
   },
 ];

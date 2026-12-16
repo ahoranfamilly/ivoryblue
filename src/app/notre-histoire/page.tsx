@@ -95,7 +95,7 @@ export default function StoryPage() {
             <p>
               André Braud-Mensah a voulu faire l&apos;inverse. Ivoryblue achète ses grains
               directement aux producteurs des Montagnes de l&apos;ouest, les torréfie à Azaguié et
-              les conditionne en capsules. Le cacao a suivi le même chemin : nos tablettes sont
+              les vend en grains ou moulus. Le cacao a suivi le même chemin : nos tablettes sont
               faites en Côte d&apos;Ivoire, de l&apos;arbre à la tablette.
             </p>
           </div>
