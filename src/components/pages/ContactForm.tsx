@@ -15,6 +15,15 @@ const subjects = [
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+/** Après une erreur de validation, place le focus sur le premier champ à corriger. */
+function focusFirstInvalid(form: HTMLFormElement) {
+  window.setTimeout(() => {
+    const field = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    field?.focus();
+    field?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, 60);
+}
+
 export function ContactForm() {
   const params = useSearchParams();
   const initialSubject = subjects.some((s) => s.value === params.get("sujet"))
@@ -26,6 +35,7 @@ export function ContactForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setStatus("sending");
     setErrors({});
@@ -38,6 +48,7 @@ export function ContactForm() {
       const body = await res.json();
       if (!res.ok) {
         setErrors(body.fields ?? {});
+        focusFirstInvalid(form);
         setMessage(body.error ?? "Le message n'a pas pu être envoyé.");
         setStatus("error");
         return;

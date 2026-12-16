@@ -9,7 +9,7 @@ export function LogoMark({ className = "" }: { className?: string }) {
       <path
         d="M12 1.6C7.5 7 7.4 12.2 12 17s4.4 10.2 0 15.4"
         fill="none"
-        stroke="var(--color-ivoryblue)"
+        stroke="var(--logo-accent, var(--color-ivoryblue))"
         strokeWidth="1.1"
       />
     </svg>

@@ -21,7 +21,7 @@ export function Footer() {
     <footer className="on-dark grain relative overflow-hidden bg-ganache text-ivory/80">
       <div className="container-x relative grid gap-14 pb-10 pt-24 md:grid-cols-12">
         <div className="md:col-span-4">
-          <LogoMark className="h-10 w-auto text-gold-pale" />
+          <LogoMark className="h-10 w-auto text-gold-pale [--logo-accent:#9fb3d6]" />
           <p className="t-lead mt-8 max-w-xs text-ivory">
             Chocolats façonnés à la main, de la fève à l&apos;écrin.
           </p>

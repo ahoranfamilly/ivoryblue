@@ -15,6 +15,15 @@ type Method = "livraison" | "retrait";
 
 export const LAST_ORDER_KEY = "ivoryblue-derniere-commande";
 
+/** Après une erreur de validation, place le focus sur le premier champ à corriger. */
+function focusFirstInvalid(form: HTMLFormElement) {
+  window.setTimeout(() => {
+    const field = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    field?.focus();
+    field?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, 60);
+}
+
 export function CheckoutForm() {
   const router = useRouter();
   const hydrated = useStoresHydrated();
@@ -42,6 +51,7 @@ export function CheckoutForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "");
     const payload = {
@@ -73,6 +83,7 @@ export function CheckoutForm() {
       const body = await res.json();
       if (!res.ok) {
         setErrors(body.fields ?? {});
+        focusFirstInvalid(form);
         setFormError(body.error ?? "La commande n'a pas pu être enregistrée.");
         setSending(false);
         return;

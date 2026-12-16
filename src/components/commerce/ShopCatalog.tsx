@@ -36,7 +36,7 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`t-small relative rounded-full border px-4 py-2 transition-colors duration-500 ${
+      className={`t-small relative shrink-0 whitespace-nowrap rounded-full border px-4 py-2 transition-colors duration-500 ${
         active ? "border-cacao bg-cacao text-ivory" : "border-cacao/20 hover:border-cacao/60"
       }`}
     >

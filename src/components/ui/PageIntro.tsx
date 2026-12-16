@@ -28,7 +28,7 @@ export function PageIntro({ kicker, title, lead, floater, children }: PageIntroP
         <Parallax
           speed={-40}
           rotate={20}
-          className="pointer-events-none absolute right-[4%] top-[calc(var(--header-h)+2rem)] w-28 opacity-90 md:right-[10%] md:w-48"
+          className="pointer-events-none absolute right-[4%] top-[calc(var(--header-h)+2rem)] hidden w-32 opacity-90 sm:block md:right-[10%] md:w-48"
         >
           <div className="drift" style={{ ["--dur" as string]: "8s", ["--amp" as string]: "-14px" }}>
             <Image src={floater.src} alt="" width={floater.w} height={floater.h} preload className="float-shadow" />

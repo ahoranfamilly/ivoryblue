@@ -55,7 +55,7 @@ export function ProductGallery({ product }: { product: Product }) {
               />
               <div
                 ref={tilt}
-                className="absolute inset-[14%] transition-transform duration-700 ease-[var(--ease-silk)]"
+                className="absolute inset-[18%] transition-transform duration-700 ease-[var(--ease-silk)]"
               >
                 <div className="drift absolute inset-0" style={{ ["--dur" as string]: "7s", ["--amp" as string]: "-12px" }}>
                   <ViewTransition name={`produit-${product.slug}`} share="product-morph" default="none">
