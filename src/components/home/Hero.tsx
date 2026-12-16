@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRef, type CSSProperties } from "react";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
-import { whenIntroDone } from "@/lib/intro";
 
 interface Floater {
   src: string;
@@ -66,12 +65,7 @@ export function Hero() {
 
         // 1. Séquence d'ouverture, orchestrée une seule fois.
         const split = SplitText.create(q("[data-hero-title]"), { type: "lines", mask: "lines" });
-        // Elle attend la fin de l'introduction 3D, si elle se joue.
-        const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-        let alive = true;
-        void whenIntroDone().then(() => {
-          if (alive) tl.play();
-        });
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(q("[data-halo]"), { scale: 0.6, autoAlpha: 0, duration: 2.2 }, 0)
           .from(q("[data-ring]"), { scale: 0.85, rotate: -40, autoAlpha: 0, duration: 2.4 }, 0.1)
           .from(
@@ -100,10 +94,7 @@ export function Hero() {
           scroll.to(el, { y: -260 * depth - 40, rotate: 25 * (depth - 0.5) }, 0);
         });
 
-        return () => {
-          alive = false;
-          split.revert();
-        };
+        return () => split.revert();
       });
 
       // 3. Le pointeur déplace légèrement les plans (écrans avec souris uniquement).

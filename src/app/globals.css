@@ -331,25 +331,6 @@ img {
   }
 }
 
-/* Introduction de l'accueil : si le script ne prend pas la main, elle s'efface seule. */
-.intro {
-  animation: intro-failsafe 0.8s ease 9s forwards;
-}
-.intro.intro-live {
-  animation: none;
-}
-@keyframes intro-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro {
-    display: none;
-  }
-}
-
 /* Le hero attend son animation d'ouverture : rien ne doit apparaître avant. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-pending [data-hero-fade],
