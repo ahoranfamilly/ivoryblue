@@ -22,7 +22,8 @@ export function SmoothScroll() {
   const cartOpen = useCart((s) => s.isOpen);
   const searchOpen = useUI((s) => s.searchOpen);
   const menuOpen = useUI((s) => s.menuOpen);
-  const locked = cartOpen || searchOpen || menuOpen;
+  const introOpen = useUI((s) => s.introOpen);
+  const locked = cartOpen || searchOpen || menuOpen || introOpen;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");

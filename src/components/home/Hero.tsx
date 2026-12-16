@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, type CSSProperties } from "react";
 import { gsap, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { whenIntroDone } from "@/lib/intro";
 
 interface Floater {
   src: string;
@@ -27,6 +28,8 @@ const floaters: Floater[] = [
     style: { right: "3%", top: "12%", width: "clamp(5.5rem, 10vw, 10rem)" },
     depth: 1,
     drift: { dur: 7.5, amp: -18, r0: 14, r1: 22, delay: 0 },
+    // Sur mobile, il remontait sur les liens au défilement.
+    className: "hidden sm:block",
   },
   {
     src: "/images/cut/tablette-blanche.webp",
@@ -35,6 +38,8 @@ const floaters: Floater[] = [
     style: { left: "40%", bottom: "8%", width: "clamp(4.5rem, 8vw, 8rem)" },
     depth: 0.85,
     drift: { dur: 8.5, amp: -12, r0: -10, r1: -4, delay: -2 },
+    // Sur mobile, il se posait au milieu de la tablette principale.
+    className: "hidden sm:block",
   },
   {
     src: "/images/cut/espresso.webp",
@@ -61,7 +66,12 @@ export function Hero() {
 
         // 1. Séquence d'ouverture, orchestrée une seule fois.
         const split = SplitText.create(q("[data-hero-title]"), { type: "lines", mask: "lines" });
-        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+        // Elle attend la fin de l'introduction 3D, si elle se joue.
+        const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+        let alive = true;
+        void whenIntroDone().then(() => {
+          if (alive) tl.play();
+        });
         tl.from(q("[data-halo]"), { scale: 0.6, autoAlpha: 0, duration: 2.2 }, 0)
           .from(q("[data-ring]"), { scale: 0.85, rotate: -40, autoAlpha: 0, duration: 2.4 }, 0.1)
           .from(
@@ -90,7 +100,10 @@ export function Hero() {
           scroll.to(el, { y: -260 * depth - 40, rotate: 25 * (depth - 0.5) }, 0);
         });
 
-        return () => split.revert();
+        return () => {
+          alive = false;
+          split.revert();
+        };
       });
 
       // 3. Le pointeur déplace légèrement les plans (écrans avec souris uniquement).
