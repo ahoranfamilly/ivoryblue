@@ -58,3 +58,29 @@ export const IconArrow = (p: P) => (
     <path d="M4 12h16m-6-6 6 6-6 6" />
   </svg>
 );
+
+export const IconPlay = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M8 5.5v13l10.5-6.5z" />
+  </svg>
+);
+
+export const IconPause = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M9 5.5v13M15 5.5v13" />
+  </svg>
+);
+
+export const IconSoundOn = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" />
+  </svg>
+);
+
+export const IconSoundOff = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
+  </svg>
+);
