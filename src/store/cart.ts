@@ -63,8 +63,9 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "ivoryblue-panier",
-      // v1 : passage des prix en francs CFA ; les paniers en euros sont vidés.
-      version: 1,
+      // v1 : passage des prix en francs CFA. v2 : catalogue vidé.
+      // Les paniers d'une version antérieure sont vidés.
+      version: 2,
       migrate: () => ({ lines: [] }),
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ lines: state.lines }),

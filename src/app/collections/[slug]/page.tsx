@@ -7,6 +7,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { RevealText } from "@/components/motion/RevealText";
 import { Parallax } from "@/components/motion/Parallax";
 import { ProductCard } from "@/components/commerce/ProductCard";
+import { ComingSoon } from "@/components/commerce/ComingSoon";
 
 export async function generateStaticParams() {
   const collections = await getCollections();
@@ -64,13 +65,17 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       </header>
 
       <section aria-label={`Les créations ${collection.name}`} className="container-x py-24 md:py-32">
-        <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {products.map((p, i) => (
-            <li key={p.slug}>
-              <ProductCard product={p} eager={i < 4} />
-            </li>
-          ))}
-        </ul>
+        {products.length === 0 ? (
+          <ComingSoon />
+        ) : (
+          <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {products.map((p, i) => (
+              <li key={p.slug}>
+                <ProductCard product={p} eager={i < 4} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <nav aria-label="Autres collections" className="border-t border-cacao/10">

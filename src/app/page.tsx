@@ -16,7 +16,7 @@ export default async function HomePage() {
       <Hero />
       <Manifesto />
       <CollectionsRail collections={collections} />
-      <Selection products={featured.slice(0, 4)} />
+      {featured.length > 0 && <Selection products={featured.slice(0, 4)} />}
       <Anatomy />
       <AtelierReveal />
       <GalleryTeaser />

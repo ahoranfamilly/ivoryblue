@@ -5,6 +5,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ShopCatalog } from "@/components/commerce/ShopCatalog";
 import { ProductCard } from "@/components/commerce/ProductCard";
+import { ComingSoon } from "@/components/commerce/ComingSoon";
 
 export const metadata: Metadata = {
   title: "Boutique",
@@ -25,19 +26,25 @@ export default async function ShopPage() {
         floater={{ src: "/images/cut/bonbon-or.webp", w: 474, h: 462 }}
       />
       <div className="container-x">
-        <Suspense
-          fallback={
-            <ul className="grid gap-x-6 gap-y-14 pb-32 pt-40 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <ProductCard product={p} />
-                </li>
-              ))}
-            </ul>
-          }
-        >
-          <ShopCatalog products={products} collections={collections} />
-        </Suspense>
+        {products.length === 0 ? (
+          <div className="pb-16">
+            <ComingSoon />
+          </div>
+        ) : (
+          <Suspense
+            fallback={
+              <ul className="grid gap-x-6 gap-y-14 pb-32 pt-40 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <ProductCard product={p} />
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            <ShopCatalog products={products} collections={collections} />
+          </Suspense>
+        )}
       </div>
     </PageTransition>
   );

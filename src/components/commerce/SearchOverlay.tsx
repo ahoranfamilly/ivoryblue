@@ -94,7 +94,11 @@ export function SearchOverlay() {
               </div>
 
               <div className="pt-8" aria-live="polite">
-                {!deferred.trim() ? (
+                {products.length === 0 ? (
+                  <p className="t-body text-cacao-soft">
+                    Nos chocolats arrivent bientôt dans la boutique.
+                  </p>
+                ) : !deferred.trim() ? (
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="t-small text-cacao-soft">Suggestions :</span>
                     {suggestions.map((s) => (

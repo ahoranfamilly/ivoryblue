@@ -197,15 +197,15 @@ export function Hero() {
             </div>
             <div data-mouse="0.55" className="absolute inset-0 grid place-items-center">
               <Link
-                href="/boutique/madagascar-72"
+                href="/boutique"
                 data-hero-product
                 className="relative block h-[86%] w-[min(70%,28rem)] -rotate-[9deg]"
-                aria-label="Madagascar 72 %, tablette de grand cru"
+                aria-label="Découvrir la boutique"
               >
                 <span className="drift absolute inset-0" style={{ "--dur": "8s", "--amp": "-16px", "--r0": "0deg", "--r1": "1.5deg" } as CSSProperties}>
                   <Image
                     src="/images/cut/tablette-noire.webp"
-                    alt="Tablettes de chocolat noir Madagascar 72 %, empilées"
+                    alt="Tablettes de chocolat noir, empilées"
                     fill
                     preload
                     fetchPriority="high"
@@ -259,9 +259,9 @@ export function Hero() {
 
       {/* Bas de scène : produit présenté et invitation à défiler */}
       <div className="container-x relative z-10 flex items-end justify-between pb-8">
-        <Link data-hero-fade href="/boutique/madagascar-72" className="group hidden sm:block">
+        <Link data-hero-fade href="/collections/grands-crus" className="group hidden sm:block">
           <span className="t-small block text-cacao-soft">Présentée ici</span>
-          <span className="t-label link-draw">Madagascar 72 %, tablette de 85 g</span>
+          <span className="t-label link-draw">Les tablettes de grand cru</span>
         </Link>
         <div data-hero-fade className="flex items-center gap-4 t-small text-cacao-soft" aria-hidden>
           <span>Faire défiler</span>

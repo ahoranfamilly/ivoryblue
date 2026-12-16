@@ -23,6 +23,9 @@ export const useFavorites = create<FavoritesState>()(
     }),
     {
       name: "ivoryblue-favoris",
+      // v1 : catalogue vidé, les anciens favoris sont effacés.
+      version: 1,
+      migrate: () => ({ slugs: [] }),
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
     },

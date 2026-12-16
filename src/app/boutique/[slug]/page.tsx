@@ -13,6 +13,9 @@ import { AccordionItem } from "@/components/ui/Accordion";
 
 export async function generateStaticParams() {
   const products = await getProducts();
+  // Avec Cache Components, la liste ne peut pas être vide : sans produit, on
+  // donne un identifiant fictif que la page traite comme introuvable (404).
+  if (products.length === 0) return [{ slug: "aucun-produit" }];
   return products.map((p) => ({ slug: p.slug }));
 }
 

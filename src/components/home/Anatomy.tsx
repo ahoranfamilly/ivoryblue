@@ -181,10 +181,10 @@ export function Anatomy() {
             </svg>
 
             <Link
-              href="/boutique/dome-feuille-or"
+              href="/collections/bonbons"
               data-real
               className="absolute -bottom-6 left-0 block w-24 md:w-32 lg:-bottom-10 lg:left-[4%]"
-              aria-label="Voir le dôme à la feuille d'or"
+              aria-label="Voir les bonbons de chocolat"
             >
               <Image src="/images/cut/bonbon-or.webp" alt="" width={474} height={462} className="float-shadow" />
             </Link>

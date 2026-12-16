@@ -59,7 +59,7 @@ export default async function CollectionsPage() {
                 <p className="t-body mt-6 text-cacao-soft">{c.description}</p>
                 <Link href={`/collections/${c.slug}`} className="group t-label mt-10 inline-flex items-center gap-3">
                   <span className="link-draw group-hover:[background-size:100%_1px]">
-                    Voir les {counts[i].length} créations
+                    {counts[i].length > 0 ? `Voir les ${counts[i].length} créations` : "Voir la collection"}
                   </span>
                   <IconArrow width={16} height={16} className="transition-transform duration-500 group-hover:translate-x-1.5" />
                 </Link>

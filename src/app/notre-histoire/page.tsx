@@ -131,8 +131,8 @@ export default function StoryPage() {
         <div className="container-x flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
           <h2 className="t-h1 max-w-[18ch]">Le meilleur moyen de nous connaître reste de goûter.</h2>
           <div className="flex flex-wrap gap-4">
-            <ButtonLink href="/boutique/coffret-signature" variant="light">
-              Voir le coffret Signature
+            <ButtonLink href="/boutique" variant="light">
+              Voir la boutique
             </ButtonLink>
             <ButtonLink href="/experience" variant="outline-light">
               Visiter l&apos;atelier
