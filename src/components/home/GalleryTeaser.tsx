@@ -14,7 +14,7 @@ export function GalleryTeaser() {
           </RevealText>
           <p className="t-body mt-8 max-w-[38ch] text-cacao-soft">
             Dans le Moyen-Comoé, les cabosses sont récoltées et ouvertes à la main, puis les fèves
-            fermentent sous des feuilles de bananier avant d'être séchées.
+            fermentent sous des feuilles de bananier avant d&apos;être séchées.
           </p>
           <TextLink href="/galerie" className="mt-6">
             Ouvrir la galerie
