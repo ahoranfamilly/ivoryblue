@@ -14,8 +14,8 @@ export function Selection({ products }: { products: Product[] }) {
         </div>
         <div className="max-w-sm">
           <p className="t-body text-cacao-soft">
-            Un noir, deux tablettes au café et notre Arabusta : de quoi goûter le cacao et le café
-            ivoiriens.
+            Du 100 % cacao au lait de cajou : quatre tablettes pour découvrir la gamme
+            Ivoryblue choco.
           </p>
           <TextLink href="/boutique" className="mt-6">
             Toute la boutique

@@ -25,7 +25,7 @@ const steps: ProcessStep[] = [
   },
   {
     title: "La tablette",
-    figure: "De 70 à 100 % de cacao",
+    figure: "De 48 à 100 % de cacao",
     text: "Noires, au lait de cajou ou blanches, nos tablettes sont entièrement végétales.",
     image: "/images/photo/tablette-eclats.jpg",
     alt: "Tablette de chocolat brisée en morceaux",

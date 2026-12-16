@@ -159,7 +159,7 @@ export function ShopCatalog({ products, collections }: { products: Product[]; co
 
       <div className="flex items-center justify-between py-8">
         <p className="t-small text-cacao-soft" aria-live="polite">
-          {results.length} chocolat{results.length > 1 ? "s" : ""}
+          {results.length} produit{results.length > 1 ? "s" : ""}
         </p>
         {hasFilters && (
           <button

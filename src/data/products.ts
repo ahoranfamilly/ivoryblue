@@ -4,8 +4,9 @@ import type { Product } from "@/lib/commerce/types";
  * Catalogue Ivoryblue.
  *
  * Noms, compositions et prix repris de la gamme publiée par Ivoryblue
- * (ivorybluecafe.com). Les poids des tablettes et les photos de produits
- * restent à fournir : les visuels actuels sont des images d'illustration.
+ * (ivorybluecafe.com) et des emballages. Photos des tablettes : paquets
+ * Ivoryblue (public/images/cut/paquet-*.webp, détourés, et photo/paquet-*.jpg).
+ * Restent en images d'illustration : Koofy et les cafés.
  *
  * Pour ajouter un produit, copiez une entrée existante.
  * - price : prix TTC en francs CFA, nombre entier (ex. 2500 pour 2 500 F CFA).
@@ -16,6 +17,8 @@ import type { Product } from "@/lib/commerce/types";
 
 const cut = (name: string) => `/images/cut/${name}.webp`;
 const photo = (name: string) => `/images/photo/${name}.jpg`;
+/** Paquet détouré pour la carte, photo d'origine pour la galerie. */
+const paquet = (name: string) => ({ image: cut(`paquet-${name}`), gallery: [photo(`paquet-${name}`)] });
 
 const treeToBar =
   "Le cacao est cultivé en Côte d'Ivoire et transformé sur place, de l'arbre à la tablette. Une tablette entièrement végétale.";
@@ -29,7 +32,7 @@ export const products: Product[] = [
   // Les noirs
   {
     slug: "n1-intense",
-    name: "N°1 Intense",
+    name: "Intense",
     collection: "noirs",
     type: "noir",
     price: 3000,
@@ -39,12 +42,12 @@ export const products: Product[] = [
     summary: "Le cacao ivoirien à l'état pur : 100 % cacao.",
     description: `Notre tablette la plus intense, pour les amateurs de cacao sans détour. ${treeToBar}`,
     notes: ["100 % cacao", "Intense"],
-    image: cut("tablette-noire"),
-    gallery: [photo("tablette-feves"), photo("copeaux"), photo("tablettes-nuit")],
+    ...paquet("intense"),
+    featured: true,
   },
   {
     slug: "n2-ivoryblue",
-    name: "N°2 Ivoryblue",
+    name: "Ivoryblue",
     collection: "noirs",
     type: "noir",
     price: 2500,
@@ -54,8 +57,7 @@ export const products: Product[] = [
     summary: "Le noir qui porte le nom de la maison, à 70 % de cacao ivoirien.",
     description: `Un chocolat noir à 70 %, pour découvrir le cacao ivoirien. ${treeToBar}`,
     notes: ["70 % cacao", "Chocolat noir"],
-    image: cut("tablette-noire"),
-    gallery: [photo("tablettes-nuit"), photo("tablette-eclats"), photo("tablette-feves")],
+    ...paquet("ivoryblue"),
     featured: true,
   },
   {
@@ -65,15 +67,71 @@ export const products: Product[] = [
     type: "noir",
     price: 3500,
     format: "Tablette",
+    cacao: "70 %",
     origin: "Côte d'Ivoire",
     summary: "Chocolat noir aux amandes de noix de cajou caramélisées au café.",
     description:
       "Le cacao et le café ivoiriens réunis : des amandes de noix de cajou caramélisées au café, prises dans un chocolat noir.",
     notes: ["Chocolat noir", "Cajou caramélisé", "Café"],
     allergens: contientCajou,
-    image: cut("tablette-noire"),
-    gallery: [photo("tablette-eclats"), photo("grains-cafe"), photo("copeaux")],
+    ...paquet("caramelo"),
     featured: true,
+  },
+  {
+    slug: "ninety",
+    name: "Ninety",
+    collection: "noirs",
+    type: "noir",
+    price: 5000,
+    format: "Tablette",
+    cacao: "90 %",
+    origin: "Côte d'Ivoire",
+    summary: "Chocolat noir à 90 % de cacao ivoirien.",
+    description: `Un noir à 90 %, juste avant l'Intense. ${treeToBar}`,
+    notes: ["90 % cacao", "Chocolat noir"],
+    ...paquet("ninety"),
+  },
+  {
+    slug: "salty",
+    name: "Salty",
+    collection: "noirs",
+    type: "noir",
+    price: 5000,
+    format: "Tablette",
+    cacao: "90 %",
+    origin: "Côte d'Ivoire",
+    summary: "Chocolat noir à 90 % de cacao ivoirien.",
+    description: `Un noir à 90 % de cacao. ${treeToBar}`,
+    notes: ["90 % cacao", "Chocolat noir"],
+    ...paquet("salty"),
+  },
+  {
+    slug: "hibis",
+    name: "Hibis",
+    collection: "noirs",
+    type: "noir",
+    price: 5000,
+    format: "Tablette",
+    cacao: "70 %",
+    origin: "Côte d'Ivoire",
+    summary: "Chocolat noir à 70 % de cacao ivoirien.",
+    description: `Un noir à 70 % de cacao. ${treeToBar}`,
+    notes: ["70 % cacao", "Chocolat noir"],
+    ...paquet("hibis"),
+  },
+  {
+    slug: "peps",
+    name: "Peps",
+    collection: "noirs",
+    type: "noir",
+    price: 5000,
+    format: "Tablette",
+    cacao: "70 %",
+    origin: "Côte d'Ivoire",
+    summary: "Chocolat noir à 70 % de cacao ivoirien.",
+    description: `Un noir à 70 % de cacao. ${treeToBar}`,
+    notes: ["70 % cacao", "Chocolat noir"],
+    ...paquet("peps"),
   },
 
   // Au lait de cajou
@@ -84,13 +142,14 @@ export const products: Product[] = [
     type: "lait",
     price: 2500,
     format: "Tablette",
+    cacao: "48 %",
     origin: "Côte d'Ivoire",
     summary: "Chocolat au lait de cajou.",
     description: `Notre chocolat au lait, version végétale. ${laitDeCajou}`,
     notes: ["Lait de cajou"],
     allergens: contientCajou,
-    image: cut("tablette-lait"),
-    gallery: [photo("tablette-carres"), photo("tablette-eclats")],
+    ...paquet("milky"),
+    featured: true,
   },
   {
     slug: "ginger",
@@ -99,13 +158,13 @@ export const products: Product[] = [
     type: "lait",
     price: 2500,
     format: "Tablette",
+    cacao: "48 %",
     origin: "Côte d'Ivoire",
     summary: "Chocolat au lait de cajou et au gingembre.",
     description: `Le chocolat au lait de cajou relevé de gingembre. ${laitDeCajou}`,
     notes: ["Lait de cajou", "Gingembre"],
     allergens: contientCajou,
-    image: cut("tablette-lait"),
-    gallery: [photo("tablette-carres"), photo("copeaux")],
+    ...paquet("ginger"),
   },
   {
     slug: "nibs",
@@ -114,13 +173,13 @@ export const products: Product[] = [
     type: "lait",
     price: 2500,
     format: "Tablette",
+    cacao: "48 %",
     origin: "Côte d'Ivoire",
     summary: "Chocolat au lait de cajou et aux éclats de fèves de cacao.",
     description: `Des éclats de fèves de cacao pour le croquant, dans un chocolat au lait de cajou. ${laitDeCajou}`,
     notes: ["Lait de cajou", "Éclats de fèves"],
     allergens: contientCajou,
-    image: cut("tablette-lait"),
-    gallery: [photo("tablette-feves"), photo("tablette-carres")],
+    ...paquet("nibs"),
   },
   {
     slug: "koofy",
@@ -136,7 +195,6 @@ export const products: Product[] = [
     allergens: contientCajou,
     image: cut("tablette-lait"),
     gallery: [photo("grains-cafe"), photo("tablette-carres")],
-    featured: true,
   },
   {
     slug: "shiro",
@@ -145,13 +203,28 @@ export const products: Product[] = [
     type: "blanc",
     price: 3000,
     format: "Tablette",
+    cacao: "70 %",
     origin: "Côte d'Ivoire",
-    summary: "Chocolat blanc au lait d'amandes de noix de cajou.",
+    summary: "Au lait d'amandes de noix de cajou.",
     description: `Un chocolat blanc sans lait de vache, fait au lait d'amandes de noix de cajou. ${laitDeCajou}`,
     notes: ["Chocolat blanc", "Lait de cajou"],
     allergens: contientCajou,
-    image: cut("tablette-blanche"),
-    gallery: [photo("chocolat-blanc"), photo("tablette-blanche-fond")],
+    ...paquet("shiro"),
+  },
+  {
+    slug: "crunchic",
+    name: "Crunchic",
+    collection: "lait-de-cajou",
+    type: "lait",
+    price: 5000,
+    format: "Tablette",
+    cacao: "48 %",
+    origin: "Côte d'Ivoire",
+    summary: "Chocolat au lait de cajou, à 48 % de cacao.",
+    description: `Une tablette de la gamme au lait de cajou, à 48 % de cacao. ${laitDeCajou}`,
+    notes: ["48 % cacao", "Lait de cajou"],
+    allergens: contientCajou,
+    ...paquet("crunchic"),
   },
 
   // Les cafés
@@ -182,7 +255,6 @@ export const products: Product[] = [
     notes: ["Arabusta", "Pure origine"],
     image: cut("espresso"),
     gallery: [photo("grains-bol"), photo("cappuccino"), photo("torrefaction")],
-    featured: true,
   },
   {
     slug: "robusta-daloa",
