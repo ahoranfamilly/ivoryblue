@@ -74,7 +74,7 @@ Le site est fonctionnel de bout en bout, mais trois points dépendent de service
 Les textes reprennent les informations publiques sur Ivoryblue (gamme et prix publiés sur ivorybluecafe.com, articles de presse, annuaires d'Abidjan). À vérifier ou compléter :
 
 - **Coordonnées** (`src/config/site.ts`) : la boutique est en salle d'embarquement de l'aéroport ; e-mail, téléphone et horaires sont vides, donc masqués ; aucun réseau social n'est renseigné.
-- **Produits** (`src/data/products.ts`) : poids des tablettes, ingrédients complets, prix du Caramelo (3 000 ou 3 500 F CFA selon les pages), compatibilité des capsules.
+- **Produits** (`src/data/products.ts`) : compositions d'Ivoryblue, Caramelo et Koofy, prix des cafés, compatibilité des capsules.
 - **Livraison** (`src/config/site.ts`, `shipping`) : 5 000 F CFA, offerte dès 50 000 F CFA ; montants à confirmer.
 - **Histoire** (`src/app/notre-histoire/page.tsx`) : dates issues de la presse (2014 à 2025).
 
