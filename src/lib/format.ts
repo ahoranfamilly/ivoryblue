@@ -1,12 +1,12 @@
-const euro = new Intl.NumberFormat("fr-FR", {
+const cfa = new Intl.NumberFormat("fr-FR", {
   style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 2,
+  currency: "XOF",
+  maximumFractionDigits: 0,
 });
 
-/** Formate un montant exprimé en centimes. */
-export function formatPrice(cents: number) {
-  return euro.format(cents / 100);
+/** Formate un montant en francs CFA (XOF, sans sous-unité) : 8000 -> « 8 000 F CFA ». */
+export function formatPrice(amount: number) {
+  return cfa.format(amount);
 }
 
 export function pluralize(count: number, one: string, many: string) {

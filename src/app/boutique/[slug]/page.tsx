@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
     brand: { "@type": "Brand", name: site.name },
     offers: {
       "@type": "Offer",
-      price: (product.price / 100).toFixed(2),
+      price: String(product.price),
       priceCurrency: site.currency,
       availability: "https://schema.org/InStock",
       url: new URL(`/boutique/${product.slug}`, site.url).toString(),

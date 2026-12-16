@@ -23,7 +23,7 @@ export interface Product {
   name: string;
   collection: CollectionSlug;
   type: ChocolateType;
-  /** Prix TTC en centimes, pour éviter les erreurs d'arrondi. */
+  /** Prix TTC en francs CFA (montant entier, le XOF n'a pas de sous-unité). */
   price: number;
   format: string;
   cacao?: string;

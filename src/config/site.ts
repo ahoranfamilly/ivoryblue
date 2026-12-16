@@ -9,7 +9,7 @@ export const site = {
     "Ivoryblue, maison de chocolat fin. Tablettes de grand cru, bonbons, truffes et coffrets façonnés à la main, de la fève à l'écrin.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ivoryblue.example",
   locale: "fr_FR",
-  currency: "EUR",
+  currency: "XOF",
   contact: {
     email: "bonjour@ivoryblue.example",
     phone: "+33 1 00 00 00 00",
@@ -24,8 +24,8 @@ export const site = {
     { label: "Pinterest", href: "https://pinterest.com" },
   ],
   shipping: {
-    freeFrom: 8000, // centimes
-    flat: 790,
+    freeFrom: 50000, // francs CFA
+    flat: 5000,
   },
 } as const;
 

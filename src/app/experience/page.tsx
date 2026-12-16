@@ -63,7 +63,7 @@ const visit = [
   { label: "Quand", value: "Le samedi, de 10 h à 11 h 30" },
   { label: "Groupe", value: "8 personnes au plus" },
   { label: "Dégustation", value: "6 chocolats commentés" },
-  { label: "Tarif", value: "35 € par personne" },
+  { label: "Tarif", value: "23 000 F CFA par personne" },
 ];
 
 export default function ExperiencePage() {

@@ -89,7 +89,7 @@ export function Footer() {
       </div>
 
       <div className="container-x relative flex flex-col gap-3 border-t border-ivory/10 py-7 t-small text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {site.name}, maison de chocolat. Prix en euros, TTC.</p>
+        <p>© {site.name}, maison de chocolat. Prix en francs CFA, TTC.</p>
         <ul className="flex gap-6">
           {site.social.map((s) => (
             <li key={s.label}>
