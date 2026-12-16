@@ -193,19 +193,19 @@ export function Hero() {
               <Link
                 href="/boutique"
                 data-hero-product
-                className="relative block h-[86%] w-[min(70%,28rem)] -rotate-[9deg]"
+                className="relative block h-[86%] w-[min(74%,30rem)] -rotate-[3deg]"
                 aria-label="Découvrir la boutique"
               >
                 <span className="drift absolute inset-0" style={{ "--dur": "8s", "--amp": "-16px", "--r0": "0deg", "--r1": "1.5deg" } as CSSProperties}>
                   <Image
-                    src="/images/cut/tablette-noire.webp"
-                    alt="Tablettes de chocolat noir, empilées"
+                    src="/images/cut/tablettes-ivoryblue.webp"
+                    alt="Tablettes de chocolat Ivoryblue, empilées"
                     fill
                     preload
                     fetchPriority="high"
                     sizes="(min-width: 1024px) 30vw, 70vw"
                     className="object-contain"
-                    style={{ filter: "contrast(1.08) saturate(1.12) drop-shadow(0 40px 40px rgb(58 36 24 / 0.22)) drop-shadow(0 10px 12px rgb(58 36 24 / 0.14))" }}
+                    style={{ filter: "drop-shadow(0 40px 40px rgb(58 36 24 / 0.22)) drop-shadow(0 10px 12px rgb(58 36 24 / 0.14))" }}
                   />
                 </span>
               </Link>
