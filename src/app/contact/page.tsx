@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/pages/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Écrire à Ivoryblue, venir à l'atelier du Marais : adresse, horaires et formulaire de contact.",
+  description: "Écrire à Ivoryblue, venir à l'atelier d'Abidjan : adresse, horaires et formulaire de contact.",
   alternates: { canonical: "/contact" },
 };
 

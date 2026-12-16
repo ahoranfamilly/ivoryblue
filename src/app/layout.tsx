@@ -62,9 +62,8 @@ const organization = {
   email: site.contact.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.contact.address[0],
-    addressLocality: site.contact.address[1],
-    addressCountry: "FR",
+    addressLocality: "Abidjan",
+    addressCountry: "CI",
   },
 };
 

@@ -156,7 +156,7 @@ export function Hero() {
         {/* Texte */}
         <div data-hero-copy className="relative z-10 pt-10 lg:col-span-6 lg:pt-0">
           <p data-hero-fade className="t-label text-gold-ink">
-            Maison de chocolat, Paris
+            Maison de chocolat, Abidjan
           </p>
           <h1
             id="hero-titre"
@@ -168,7 +168,7 @@ export function Hero() {
           </h1>
           <p data-hero-fade className="t-body mt-8 max-w-[38ch] text-cacao-soft">
             Tablettes de grand cru, bonbons et truffes façonnés à la main dans notre atelier
-            du Marais. Des fèves choisies à la source, et le temps qu&apos;il faut.
+            d&apos;Abidjan. Des fèves choisies à la source, et le temps qu&apos;il faut.
           </p>
           <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <ButtonLink href="/boutique">Découvrir la boutique</ButtonLink>

@@ -47,7 +47,7 @@ export function AtelierReveal() {
       <div data-stage className="relative h-svh overflow-hidden">
         <div aria-hidden className="absolute inset-0 hidden items-center justify-between px-[var(--gutter)] font-display text-[clamp(2.5rem,5.6vw,6.2rem)] leading-none text-ganache md:flex">
           <span data-side="l">L&apos;atelier</span>
-          <span data-side="r">du Marais</span>
+          <span data-side="r">d&apos;Abidjan</span>
         </div>
         <div data-frame className="on-dark absolute inset-0 overflow-hidden">
           <div data-photo className="absolute inset-0">

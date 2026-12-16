@@ -175,7 +175,7 @@ export function CheckoutForm() {
             </div>
           ) : (
             <p className="t-small mt-6 text-cacao-soft">
-              À retirer au {site.contact.address.join(", ")}, aux horaires d&apos;ouverture. Nous vous
+              À retirer à l&apos;atelier, à {site.contact.address.join(", ")}, aux horaires d&apos;ouverture. Nous vous
               écrivons dès que la commande est prête.
             </p>
           )}

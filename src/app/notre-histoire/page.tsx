@@ -11,7 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Notre histoire",
   description:
-    "L'histoire d'Ivoryblue, maison de chocolat fondée dans un ancien atelier de reliure du Marais : nos origines, nos fèves et nos valeurs.",
+    "L'histoire d'Ivoryblue, maison de chocolat fondée dans un ancien atelier de reliure d'Abidjan : nos origines, nos fèves et nos valeurs.",
   alternates: { canonical: "/notre-histoire" },
 };
 

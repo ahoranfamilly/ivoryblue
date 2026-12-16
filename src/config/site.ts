@@ -13,7 +13,7 @@ export const site = {
   contact: {
     email: "bonjour@ivoryblue.example",
     phone: "+33 1 00 00 00 00",
-    address: ["12, rue des Artisans", "75003 Paris"],
+    address: ["Abidjan"],
     hours: [
       { days: "Mardi au samedi", time: "10 h – 19 h" },
       { days: "Dimanche", time: "10 h – 13 h" },

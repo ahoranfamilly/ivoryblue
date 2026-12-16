@@ -21,7 +21,7 @@ export default async function ShopPage() {
       <PageIntro
         kicker="Boutique"
         title="Tous nos chocolats"
-        lead="Livrés en France métropolitaine sous 48 heures, dans un emballage isotherme. Ou retirés à l'atelier, le jour même."
+        lead="Livrés à Abidjan sous 48 heures, dans un emballage isotherme. Ou retirés à l'atelier, le jour même."
         floater={{ src: "/images/cut/bonbon-or.webp", w: 474, h: 462 }}
       />
       <div className="container-x">
