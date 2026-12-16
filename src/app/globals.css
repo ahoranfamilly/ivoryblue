@@ -1,26 +1,346 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Ivoryblue — système de design
+   Ivoire, crème et sable pour les fonds ; cacao et ganache pour le
+   texte et les sections sombres ; l'or en touches ; le bleu de la
+   marque réservé au logo et au focus clavier.
+   ────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-ivory: #f6f1e7;
+  --color-cream: #ede4d3;
+  --color-sand: #d9c8ad;
+  --color-cacao: #3a2418;
+  --color-cacao-soft: #6b5244;
+  --color-ganache: #150d09;
+  --color-gold: #b48c56;
+  --color-gold-ink: #85642f;
+  --color-gold-pale: #d8bf93;
+  --color-ivoryblue: #263752;
+
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: var(--font-jost), "Futura", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-h: 5rem;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-ivory);
+  color: var(--color-cacao);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 350;
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-cacao);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ivoryblue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-gold-pale);
+}
+
+img {
+  user-select: none;
+}
+
+/* ── Échelle typographique (rapport ~1,333, quarte juste) ──────────── */
+@layer components {
+  .t-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 8.4vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .t-lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .t-body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    font-weight: 350;
+  }
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+  .t-label {
+    font-size: 0.8125rem;
+    font-weight: 450;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+  .t-num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .measure {
+    max-width: 36rem;
+  }
+
+  /* Lien souligné qui se trace au survol */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease-silk);
+    padding-bottom: 2px;
+  }
+  .link-draw:hover,
+  .link-draw[aria-current="page"] {
+    background-size: 100% 1px;
+    background-position: 0% 100%;
+  }
+
+  /* Ombre portée des objets détourés : elle donne la sensation de flotter */
+  .float-shadow {
+    filter: drop-shadow(0 30px 30px rgb(58 36 24 / 0.18))
+      drop-shadow(0 8px 10px rgb(58 36 24 / 0.12));
+  }
+  .float-shadow-sm {
+    filter: drop-shadow(0 14px 16px rgb(58 36 24 / 0.2))
+      drop-shadow(0 3px 4px rgb(58 36 24 / 0.12));
+  }
+  .on-dark .float-shadow,
+  .on-dark .float-shadow-sm {
+    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55));
+  }
+
+  /* Grain très léger, comme un papier vergé */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+  .on-dark.grain::after {
+    mix-blend-mode: screen;
+    opacity: 0.05;
+  }
+
+  /* Masque pour les révélations de lignes de texte */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Flottement continu des objets détourés ────────────────────────── */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg));
+  }
+  50% {
+    transform: translate3d(0, var(--amp, -14px), 0) rotate(var(--r1, 2deg));
+  }
+}
+.drift {
+  animation: drift var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-curtain) infinite;
+}
+
+/* ── Transitions entre les pages (View Transitions API) ────────────── */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: 380ms var(--ease-curtain) both page-out;
+}
+::view-transition-new(.page-enter) {
+  animation: 820ms var(--ease-silk) 160ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2vh);
+    filter: blur(4px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4vh);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Morphose de l'image produit, de la carte à la fiche */
+::view-transition-group(.product-morph) {
+  animation-duration: 760ms;
+  animation-timing-function: var(--ease-silk);
+}
+::view-transition-old(.product-morph),
+::view-transition-new(.product-morph) {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Le hero attend son animation d'ouverture : rien ne doit apparaître avant. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pending [data-hero-fade],
+  .hero-pending [data-hero-title],
+  .hero-pending [data-hero-product],
+  .hero-pending [data-floater],
+  .hero-pending [data-halo],
+  .hero-pending [data-ring] {
+    opacity: 0;
+  }
+}
+
+/* Ouverture douce des accordéons natifs (navigateurs récents) */
+details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.6s var(--ease-silk),
+    content-visibility 0.6s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
 }
