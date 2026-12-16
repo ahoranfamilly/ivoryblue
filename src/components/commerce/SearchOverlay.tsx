@@ -115,7 +115,7 @@ export function SearchOverlay() {
                 ) : results.length === 0 ? (
                   <p className="t-body text-cacao-soft">
                     Aucun chocolat ne correspond à « {deferred} ». Essayez une saveur (gingembre,
-                    café) ou un type (noir, lait, blanc).
+                    café) ou un type (noir, lait).
                   </p>
                 ) : (
                   <>

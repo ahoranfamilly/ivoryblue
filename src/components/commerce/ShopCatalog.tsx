@@ -18,7 +18,7 @@ const sorts: { value: Sort; label: string }[] = [
   { value: "nom", label: "Nom, de A à Z" },
 ];
 
-const types: ChocolateType[] = ["noir", "lait", "blanc", "cafe"];
+const types: ChocolateType[] = ["noir", "lait", "cafe"];
 
 function Chip({
   active,

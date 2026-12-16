@@ -19,8 +19,11 @@ export const site = {
     // Horaires : à renseigner. Laissés vides, ils ne s'affichent pas.
     hours: [] as { days: string; time: string }[],
   },
-  // Réseaux sociaux : ajoutez par exemple { label: "Instagram", href: "https://instagram.com/…" }.
-  social: [] as { label: string; href: string }[],
+  // Réseaux sociaux. Le compte Instagram figure au dos des paquets.
+  social: [{ label: "Instagram", href: "https://www.instagram.com/ivorybluemoments/" }] as {
+    label: string;
+    href: string;
+  }[],
   shipping: {
     freeFrom: 50000, // francs CFA
     flat: 5000,

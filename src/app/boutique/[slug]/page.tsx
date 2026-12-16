@@ -132,10 +132,12 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
               <AccordionItem title="Ingrédients et allergènes">
                 {product.ingredients && <p className="mb-3">{product.ingredients}</p>}
                 {product.allergens && <p className="mb-3">{product.allergens}</p>}
-                <p>
-                  La liste complète des ingrédients et des allergènes figure sur l&apos;emballage. Pour
-                  toute question, écrivez-nous.
-                </p>
+                {!product.ingredients && (
+                  <p>
+                    La liste complète des ingrédients et des allergènes figure sur l&apos;emballage.
+                    Pour toute question, écrivez-nous.
+                  </p>
+                )}
               </AccordionItem>
               <AccordionItem title="Conservation et livraison">
                 <p>
