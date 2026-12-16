@@ -10,7 +10,7 @@ import { ComingSoon } from "@/components/commerce/ComingSoon";
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Tablettes de grand cru, bonbons de chocolat, truffes et coffrets Ivoryblue. Filtrez par collection ou par type de chocolat.",
+    "Tablettes de chocolat noir, tablettes vegan au lait de cajou et cafés en capsules Ivoryblue. Filtrez par collection ou par type.",
   alternates: { canonical: "/boutique" },
 };
 
@@ -21,9 +21,9 @@ export default async function ShopPage() {
     <PageTransition>
       <PageIntro
         kicker="Boutique"
-        title="Tous nos chocolats"
-        lead="Livrés à Abidjan sous 48 heures, dans un emballage isotherme. Ou retirés à l'atelier, le jour même."
-        floater={{ src: "/images/cut/bonbon-or.webp", w: 474, h: 462 }}
+        title="Nos chocolats et nos cafés"
+        lead="Tablettes et capsules faites en Côte d'Ivoire, livrées chez vous à Abidjan."
+        floater={{ src: "/images/cut/tablette-lait.webp", w: 1400, h: 1661 }}
       />
       <div className="container-x">
         {products.length === 0 ? (

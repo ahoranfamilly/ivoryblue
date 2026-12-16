@@ -85,8 +85,8 @@ export function CollectionsRail({ collections }: { collections: Collection[] }) 
             Nos collections
           </h2>
           <p className="t-body mt-8 max-w-[30ch] text-cacao-soft">
-            Quatre familles de chocolats, chacune avec sa façon d&apos;être travaillée, goûtée et
-            offerte.
+            Des tablettes noires, des tablettes au lait de cajou et des cafés pure origine : trois
+            façons de goûter la Côte d&apos;Ivoire.
           </p>
           <p className="t-small mt-10 hidden items-center gap-3 text-cacao-soft lg:flex" aria-hidden>
             Continuez à défiler <IconArrow width={16} height={16} />

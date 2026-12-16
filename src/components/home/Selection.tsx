@@ -9,13 +9,13 @@ export function Selection({ products }: { products: Product[] }) {
       <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <RevealText id="selection-titre" className="t-display max-w-[14ch] text-ganache">
-            La sélection de la saison
+            Pour commencer
           </RevealText>
         </div>
         <div className="max-w-sm">
           <p className="t-body text-cacao-soft">
-            Les chocolats que nous goûtons le plus volontiers en ce moment, à l&apos;atelier comme
-            à la maison.
+            Un noir, deux tablettes au café et notre Arabusta : de quoi goûter le cacao et le café
+            ivoiriens.
           </p>
           <TextLink href="/boutique" className="mt-6">
             Toute la boutique

@@ -21,47 +21,28 @@ interface Floater {
 
 const floaters: Floater[] = [
   {
-    src: "/images/cut/bonbon-or.webp",
-    w: 474,
-    h: 462,
-    style: { right: "6%", top: "16%", width: "clamp(5.5rem, 11vw, 11rem)" },
+    src: "/images/cut/tablette-lait.webp",
+    w: 1400,
+    h: 1661,
+    style: { right: "3%", top: "12%", width: "clamp(5.5rem, 10vw, 10rem)" },
     depth: 1,
-    drift: { dur: 7.5, amp: -18, r0: -6, r1: 4, delay: 0 },
+    drift: { dur: 7.5, amp: -18, r0: 14, r1: 22, delay: 0 },
   },
   {
-    src: "/images/cut/truffe-2.webp",
-    w: 449,
-    h: 426,
-    style: { left: "44%", bottom: "9%", width: "clamp(4.5rem, 8vw, 8rem)" },
+    src: "/images/cut/tablette-blanche.webp",
+    w: 1300,
+    h: 1559,
+    style: { left: "40%", bottom: "8%", width: "clamp(4.5rem, 8vw, 8rem)" },
     depth: 0.85,
-    drift: { dur: 8.5, amp: -12, r0: 4, r1: -6, delay: -2 },
+    drift: { dur: 8.5, amp: -12, r0: -10, r1: -4, delay: -2 },
   },
   {
-    src: "/images/cut/filigrane-noir.webp",
-    w: 456,
-    h: 478,
-    style: { right: "2%", bottom: "14%", width: "clamp(4rem, 7vw, 7rem)" },
+    src: "/images/cut/espresso.webp",
+    w: 709,
+    h: 683,
+    style: { right: "1%", bottom: "12%", width: "clamp(4.5rem, 8vw, 8rem)" },
     depth: 0.6,
-    drift: { dur: 9, amp: -16, r0: 14, r1: 20, delay: -4 },
-  },
-  {
-    src: "/images/cut/feve-2.webp",
-    w: 437,
-    h: 429,
-    style: { left: "50%", top: "13%", width: "clamp(3rem, 4.5vw, 4.5rem)" },
-    depth: 0.25,
-    blur: 2.5,
-    drift: { dur: 10, amp: -10, r0: -18, r1: -10, delay: -1 },
-  },
-  {
-    src: "/images/cut/truffe-3.webp",
-    w: 431,
-    h: 444,
-    style: { right: "30%", top: "6%", width: "clamp(2.5rem, 3.6vw, 3.6rem)" },
-    depth: 0.15,
-    blur: 4,
-    drift: { dur: 11, amp: -8, r0: 0, r1: 8, delay: -5 },
-    className: "hidden md:block",
+    drift: { dur: 9, amp: -14, r0: -3, r1: 3, delay: -4 },
   },
 ];
 
@@ -156,19 +137,19 @@ export function Hero() {
         {/* Texte */}
         <div data-hero-copy className="relative z-10 pt-10 lg:col-span-6 lg:pt-0">
           <p data-hero-fade className="t-label text-gold-ink">
-            Maison de chocolat, Abidjan
+            Café et chocolat, Abidjan
           </p>
           <h1
             id="hero-titre"
             data-hero-title
-            className="t-hero mt-6 max-w-[11ch] text-ganache"
+            className="t-hero mt-6 max-w-[14ch] text-ganache"
           >
-            <span className="block">De la fève</span>
-            <span className="block">à l&apos;écrin.</span>
+            <span className="block">De l&apos;arbre</span>
+            <span className="block">à la tablette.</span>
           </h1>
           <p data-hero-fade className="t-body mt-8 max-w-[38ch] text-cacao-soft">
-            Tablettes de grand cru, bonbons et truffes façonnés à la main dans notre atelier
-            d&apos;Abidjan. Des fèves choisies à la source, et le temps qu&apos;il faut.
+            Du cacao cultivé en Côte d&apos;Ivoire et transformé sur place, des tablettes au lait
+            de cajou, et le café des Montagnes de l&apos;ouest torréfié à Azaguié.
           </p>
           <div data-hero-fade className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <ButtonLink href="/boutique">Découvrir la boutique</ButtonLink>
@@ -259,9 +240,9 @@ export function Hero() {
 
       {/* Bas de scène : produit présenté et invitation à défiler */}
       <div className="container-x relative z-10 flex items-end justify-between pb-8">
-        <Link data-hero-fade href="/collections/grands-crus" className="group hidden sm:block">
+        <Link data-hero-fade href="/collections/noirs" className="group hidden sm:block">
           <span className="t-small block text-cacao-soft">Présentée ici</span>
-          <span className="t-label link-draw">Les tablettes de grand cru</span>
+          <span className="t-label link-draw">Les tablettes noires</span>
         </Link>
         <div data-hero-fade className="flex items-center gap-4 t-small text-cacao-soft" aria-hidden>
           <span>Faire défiler</span>

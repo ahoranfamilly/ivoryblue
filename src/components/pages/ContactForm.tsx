@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 
 const subjects = [
   { value: "commande", label: "Une commande" },
-  { value: "atelier", label: "Une visite de l'atelier" },
+  { value: "revendeur", label: "Devenir revendeur" },
   { value: "entreprise", label: "Un cadeau d'entreprise" },
   { value: "autre", label: "Autre chose" },
 ] as const;

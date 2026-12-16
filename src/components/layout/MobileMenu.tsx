@@ -57,13 +57,15 @@ export function MobileMenu() {
             animate={{ opacity: 1, y: 0, rotate: 8 }}
             transition={{ duration: 1.2, ease, delay: 0.5 }}
           >
-            <Image src="/images/cut/bonbon-or.webp" alt="" width={474} height={462} sizes="112px" />
+            <Image src="/images/cut/tablette-lait.webp" alt="" width={1400} height={1661} sizes="112px" />
           </motion.div>
           <div className="container-x t-small border-t border-cacao/10 py-6 text-cacao-soft">
             <p>{site.contact.address.join(", ")}</p>
-            <a href={`mailto:${site.contact.email}`} className="link-draw">
-              {site.contact.email}
-            </a>
+            {site.contact.email && (
+              <a href={`mailto:${site.contact.email}`} className="link-draw">
+                {site.contact.email}
+              </a>
+            )}
           </div>
         </motion.div>
       )}

@@ -4,25 +4,23 @@
  */
 export const site = {
   name: "Ivoryblue",
-  tagline: "Maison de chocolat",
+  tagline: "Café et chocolat de Côte d'Ivoire",
   description:
-    "Ivoryblue, maison de chocolat fin. Tablettes de grand cru, bonbons, truffes et coffrets façonnés à la main, de la fève à l'écrin.",
+    "Ivoryblue, café et chocolat 100 % ivoiriens. Tablettes vegan au cacao de Côte d'Ivoire et au lait de cajou, cafés pure origine de la région de Man, torréfiés à Azaguié.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ivoryblue.example",
   locale: "fr_FR",
   currency: "XOF",
   contact: {
-    email: "bonjour@ivoryblue.example",
-    phone: "+33 1 00 00 00 00",
-    address: ["Abidjan"],
-    hours: [
-      { days: "Mardi au samedi", time: "10 h – 19 h" },
-      { days: "Dimanche", time: "10 h – 13 h" },
-    ],
+    // E-mail et téléphone : à renseigner. Laissés vides, ils ne s'affichent pas.
+    email: "" as string,
+    phone: "" as string,
+    // La boutique se trouve en salle d'embarquement : accessible aux voyageurs uniquement.
+    address: ["Aéroport international Félix-Houphouët-Boigny", "Salle d'embarquement, Abidjan"],
+    // Horaires : à renseigner. Laissés vides, ils ne s'affichent pas.
+    hours: [] as { days: string; time: string }[],
   },
-  social: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "Pinterest", href: "https://pinterest.com" },
-  ],
+  // Réseaux sociaux : ajoutez par exemple { label: "Instagram", href: "https://instagram.com/…" }.
+  social: [] as { label: string; href: string }[],
   shipping: {
     freeFrom: 50000, // francs CFA
     flat: 5000,

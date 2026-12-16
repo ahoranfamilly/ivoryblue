@@ -16,11 +16,11 @@ export function GalleryTeaser() {
     <section aria-labelledby="galerie-titre" className="overflow-hidden py-32 md:py-44">
       <div className="container-x mb-16 grid gap-8 md:grid-cols-12 md:items-end">
         <RevealText id="galerie-titre" className="t-display text-ganache md:col-span-7">
-          Le chocolat en images
+          Cacao et café en images
         </RevealText>
         <div className="md:col-span-4 md:col-start-9">
           <p className="t-body text-cacao-soft">
-            Matières, gestes et lumière de l&apos;atelier, photographiés au fil des saisons.
+            Fèves, grains, tablettes et tasses : la matière, de près.
           </p>
           <TextLink href="/galerie" className="mt-6">
             Ouvrir la galerie

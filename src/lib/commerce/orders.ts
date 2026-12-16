@@ -31,8 +31,7 @@ export const orders: OrderRepository = memoryRepository;
 
 export class UnknownProductError extends Error {}
 
-export function shippingCost(subtotal: number, method: "livraison" | "retrait") {
-  if (method === "retrait") return 0;
+export function shippingCost(subtotal: number) {
   return subtotal >= site.shipping.freeFrom ? 0 : site.shipping.flat;
 }
 
@@ -60,7 +59,7 @@ export async function createOrder(input: CheckoutInput): Promise<Order> {
     });
   }
   const subtotal = lines.reduce((sum, l) => sum + l.total, 0);
-  const shipping = shippingCost(subtotal, input.delivery.method);
+  const shipping = shippingCost(subtotal);
 
   const order: Order = {
     reference: newReference(),
@@ -76,15 +75,12 @@ export async function createOrder(input: CheckoutInput): Promise<Order> {
       email: input.customer.email,
       phone: input.customer.phone || undefined,
     },
-    delivery:
-      input.delivery.method === "livraison"
-        ? {
-            method: "livraison",
-            address: input.delivery.address,
-            postalCode: input.delivery.postalCode,
-            city: input.delivery.city,
-          }
-        : { method: "retrait" },
+    delivery: {
+      method: "livraison",
+      address: input.delivery.address,
+      commune: input.delivery.commune,
+      city: input.delivery.city,
+    },
     note: input.note || undefined,
   };
 

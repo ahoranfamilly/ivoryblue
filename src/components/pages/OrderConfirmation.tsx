@@ -23,10 +23,10 @@ export function OrderConfirmation() {
   return (
     <div className="mx-auto max-w-2xl text-center">
       <Image
-        src="/images/cut/bonbon-or.webp"
+        src="/images/cut/tablette-lait.webp"
         alt=""
-        width={474}
-        height={462}
+        width={1400}
+        height={1661}
         className="drift mx-auto w-28 float-shadow"
       />
       <h1 className="t-display mt-10 text-ganache">Merci.</h1>
@@ -37,8 +37,7 @@ export function OrderConfirmation() {
           </p>
           <p className="t-body mx-auto mt-4 max-w-[46ch] text-cacao-soft">
             Elle est en attente de paiement : nous vous écrivons à {match.customer.email} pour le
-            règlement, puis nous la préparons{" "}
-            {match.delivery.method === "retrait" ? "pour un retrait à l'atelier." : "pour l'expédition."}
+            règlement, puis nous la préparons pour la livraison.
           </p>
           <dl className="mt-12 divide-y divide-cacao/10 border-y border-cacao/15 text-left t-small">
             {match.lines.map((l) => (
@@ -50,7 +49,7 @@ export function OrderConfirmation() {
               </div>
             ))}
             <div className="flex justify-between py-3">
-              <dt className="text-cacao-soft">{match.delivery.method === "retrait" ? "Retrait" : "Livraison"}</dt>
+              <dt className="text-cacao-soft">Livraison</dt>
               <dd className="t-num">{match.shipping === 0 ? "Offert" : formatPrice(match.shipping)}</dd>
             </div>
             <div className="flex justify-between py-3">

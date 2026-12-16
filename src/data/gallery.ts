@@ -8,16 +8,16 @@ export interface GalleryImage {
 
 /** Dimensions réelles des fichiers dans /public/images/photo. */
 export const gallery: GalleryImage[] = [
-  { src: "/images/photo/tablettes-nuit.jpg", alt: "Pile de tablettes de chocolat noir sur fond sombre", width: 1600, height: 2400, caption: "Tablettes de grand cru" },
-  { src: "/images/photo/truffes-grille.jpg", alt: "Truffes roulées dans le cacao, alignées", width: 1800, height: 2400, caption: "Truffes nature" },
-  { src: "/images/photo/coffret-ouvert.jpg", alt: "Coffret ouvert de bonbons de chocolat", width: 1800, height: 2249, caption: "Coffret Signature" },
-  { src: "/images/photo/tablette-feves.jpg", alt: "Tablette de chocolat et fèves de cacao", width: 1600, height: 2400, caption: "De la fève à la tablette" },
-  { src: "/images/photo/assortiment.jpg", alt: "Assortiment de bonbons et de truffes vus du dessus", width: 1800, height: 1013, caption: "L'assortiment de la saison" },
-  { src: "/images/photo/coeurs.jpg", alt: "Cœurs en chocolat au lait empilés", width: 1596, height: 2400, caption: "Cœurs praliné noisette" },
-  { src: "/images/photo/copeaux.jpg", alt: "Éclats de chocolat noir", width: 1800, height: 1075, caption: "Éclats de grand cru" },
-  { src: "/images/photo/chocolat-blanc.jpg", alt: "Carrés de chocolat blanc empilés avec des amandes", width: 1800, height: 2400, caption: "Blanc vanille et amande" },
-  { src: "/images/photo/tablettes-noisettes.jpg", alt: "Tablettes de chocolat noir aux noisettes", width: 1800, height: 1200, caption: "Noisettes du Piémont" },
-  { src: "/images/photo/tablette-eclats.jpg", alt: "Tablette de chocolat brisée", width: 1600, height: 2400, caption: "La cassure nette d'un chocolat bien tempéré" },
-  { src: "/images/photo/praline-eclats.jpg", alt: "Morceaux de praliné au chocolat au lait", width: 1800, height: 1200, caption: "Praliné à l'ancienne" },
-  { src: "/images/photo/coffret-bleu.jpg", alt: "Boîte de chocolats sur un fond peint en bleu", width: 1800, height: 1200, caption: "Ivoire et bleu" },
+  { src: "/images/photo/tablettes-nuit.jpg", alt: "Pile de tablettes de chocolat noir sur fond sombre", width: 1600, height: 2400, caption: "Tablettes noires" },
+  { src: "/images/photo/torrefaction.jpg", alt: "Grains de café versés hors du torréfacteur", width: 1800, height: 1202, caption: "La torréfaction" },
+  { src: "/images/photo/tablette-carres.jpg", alt: "Tablettes de chocolat au lait et de chocolat noir", width: 1600, height: 2400, caption: "Au lait de cajou" },
+  { src: "/images/photo/tablette-feves.jpg", alt: "Tablette de chocolat et fèves de cacao", width: 1600, height: 2400, caption: "Du cacaoyer à la tablette" },
+  { src: "/images/photo/grains-cafe.jpg", alt: "Grains de café torréfiés, vus de près", width: 1800, height: 1373, caption: "Grains de café" },
+  { src: "/images/photo/tasse-bois.jpg", alt: "Tasse de café noir vue du dessus, sur une table en bois", width: 1600, height: 2400, caption: "Une tasse de café noir" },
+  { src: "/images/photo/copeaux.jpg", alt: "Éclats de chocolat noir", width: 1800, height: 1075, caption: "Éclats de chocolat noir" },
+  { src: "/images/photo/grains-bol.jpg", alt: "Bol rempli de grains de café torréfiés", width: 1800, height: 2400, caption: "Grains torréfiés" },
+  { src: "/images/photo/chocolat-blanc.jpg", alt: "Carrés de chocolat blanc empilés", width: 1800, height: 2400, caption: "Chocolat blanc" },
+  { src: "/images/photo/espresso.jpg", alt: "Espresso servi dans un verre sur sa soucoupe", width: 1800, height: 1030, caption: "Espresso" },
+  { src: "/images/photo/tablette-eclats.jpg", alt: "Tablette de chocolat brisée", width: 1600, height: 2400, caption: "La cassure d'une tablette" },
+  { src: "/images/photo/cappuccino.jpg", alt: "Cappuccino dans une tasse blanche, sur fond sombre", width: 1800, height: 1200, caption: "Cappuccino" },
 ];

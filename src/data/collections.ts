@@ -2,39 +2,30 @@ import type { Collection } from "@/lib/commerce/types";
 
 export const collections: Collection[] = [
   {
-    slug: "grands-crus",
-    name: "Les grands crus",
-    short: "Tablettes d'origine",
+    slug: "noirs",
+    name: "Les noirs",
+    short: "De 70 à 100 % de cacao",
     description:
-      "Une fève, un terroir, une tablette. Nous torréfions chaque origine séparément pour garder intacte la signature de sa plantation.",
+      "Du cacao cultivé en Côte d'Ivoire et transformé sur place, de l'arbre à la tablette. Du N°2, notre noir à 70 %, au N°1, 100 % cacao.",
     image: "/images/cut/tablette-noire.webp",
     photo: "/images/photo/tablette-feves.jpg",
   },
   {
-    slug: "bonbons",
-    name: "Bonbons de chocolat",
-    short: "Ganaches et pralinés",
+    slug: "lait-de-cajou",
+    name: "Au lait de cajou",
+    short: "Entièrement végétales",
     description:
-      "Des ganaches infusées à froid et des pralinés broyés à la meule, enrobés d'une coque fine qui cède sans résister.",
-    image: "/images/cut/bonbon-or.webp",
-    photo: "/images/photo/assortiment.jpg",
+      "Pas de lait de vache dans nos tablettes au lait : l'apport lacté vient d'amandes de noix de cajou certifiées bio et Fair Trade.",
+    image: "/images/cut/tablette-lait.webp",
+    photo: "/images/photo/tablette-carres.jpg",
   },
   {
-    slug: "truffes",
-    name: "Truffes",
-    short: "Roulées à la main",
+    slug: "cafes",
+    name: "Les cafés",
+    short: "Capsules pure origine",
     description:
-      "Une ganache crémeuse roulée à la main, puis passée dans un cacao pur, non sucré. La plus ancienne recette de la maison.",
-    image: "/images/cut/truffe-1.webp",
-    photo: "/images/photo/truffes-grille.jpg",
-  },
-  {
-    slug: "coffrets",
-    name: "Coffrets",
-    short: "À offrir",
-    description:
-      "Des écrins composés à la main, pièce par pièce, pour offrir un parcours complet de la maison.",
-    image: "/images/cut/coffret-signature.webp",
-    photo: "/images/photo/coffret-ouvert.jpg",
+      "Robusta et Arabusta des Montagnes de l'ouest ivoirien, achetés directement aux producteurs et torréfiés artisanalement à Azaguié.",
+    image: "/images/cut/espresso.webp",
+    photo: "/images/photo/torrefaction.jpg",
   },
 ];

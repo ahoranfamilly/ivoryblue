@@ -83,10 +83,10 @@ export function CartDrawer() {
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-6 px-10 text-center">
                 <Image
-                  src="/images/cut/truffe-1.webp"
+                  src="/images/cut/tablette-lait.webp"
                   alt=""
-                  width={445}
-                  height={441}
+                  width={1400}
+                  height={1661}
                   className="w-24 float-shadow-sm"
                 />
                 <p className="t-lead">Votre panier est vide.</p>

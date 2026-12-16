@@ -5,7 +5,7 @@ import { LogoMark } from "./Logo";
 
 const maison = [
   { href: "/notre-histoire", label: "Notre histoire" },
-  { href: "/experience", label: "L'atelier" },
+  { href: "/experience", label: "Savoir-faire" },
   { href: "/galerie", label: "Galerie" },
   { href: "/contact", label: "Contact" },
 ];
@@ -23,7 +23,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <LogoMark className="h-10 w-auto text-gold-pale [--logo-accent:#9fb3d6]" />
           <p className="t-lead mt-8 max-w-xs text-ivory">
-            Chocolats façonnés à la main, de la fève à l&apos;écrin.
+            Café et chocolat 100 % ivoiriens, de l&apos;arbre à la tasse.
           </p>
         </div>
 
@@ -67,16 +67,18 @@ export function Footer() {
         </nav>
 
         <div className="md:col-span-2">
-          <h2 className="t-label text-gold-pale">L&apos;atelier</h2>
+          <h2 className="t-label text-gold-pale">La boutique</h2>
           <address className="t-small mt-5 not-italic leading-relaxed">
             {site.contact.address.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
-            <a href={`mailto:${site.contact.email}`} className="link-draw mt-3 inline-block">
-              {site.contact.email}
-            </a>
+            {site.contact.email && (
+              <a href={`mailto:${site.contact.email}`} className="link-draw mt-3 inline-block">
+                {site.contact.email}
+              </a>
+            )}
           </address>
         </div>
       </div>
@@ -89,7 +91,7 @@ export function Footer() {
       </div>
 
       <div className="container-x relative flex flex-col gap-3 border-t border-ivory/10 py-7 t-small text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {site.name}, maison de chocolat. Prix en francs CFA, TTC.</p>
+        <p>© {site.name}, café et chocolat de Côte d&apos;Ivoire. Prix en francs CFA, TTC.</p>
         <ul className="flex gap-6">
           {site.social.map((s) => (
             <li key={s.label}>

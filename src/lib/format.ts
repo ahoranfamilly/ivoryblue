@@ -15,7 +15,7 @@ export function pluralize(count: number, one: string, many: string) {
 
 export const typeLabels = {
   noir: "Noir",
-  lait: "Lait",
+  lait: "Lait de cajou",
   blanc: "Blanc",
-  assortiment: "Assortiment",
+  cafe: "Café",
 } as const;

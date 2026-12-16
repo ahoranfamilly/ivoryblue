@@ -46,14 +46,14 @@ export function AtelierReveal() {
     <section ref={root} aria-labelledby="atelier-titre" className="relative">
       <div data-stage className="relative h-svh overflow-hidden">
         <div aria-hidden className="absolute inset-0 hidden items-center justify-between px-[var(--gutter)] font-display text-[clamp(2.5rem,5.6vw,6.2rem)] leading-none text-ganache md:flex">
-          <span data-side="l">L&apos;atelier</span>
-          <span data-side="r">d&apos;Abidjan</span>
+          <span data-side="l">Fait</span>
+          <span data-side="r">ici.</span>
         </div>
         <div data-frame className="on-dark absolute inset-0 overflow-hidden">
           <div data-photo className="absolute inset-0">
             <Image
-              src="/images/photo/tablettes-nuit.jpg"
-              alt="Tablettes de chocolat noir empilées dans la pénombre de l'atelier"
+              src="/images/photo/torrefaction.jpg"
+              alt="Grains de café versés hors du torréfacteur"
               fill
               sizes="100vw"
               className="object-cover"
@@ -62,14 +62,14 @@ export function AtelierReveal() {
           <div className="absolute inset-0 bg-gradient-to-t from-ganache/80 via-ganache/20 to-transparent" />
           <div data-copy className="absolute inset-x-0 bottom-0 container-x pb-[10vh] text-ivory">
             <h2 id="atelier-titre" className="t-display max-w-[12ch]">
-              Entrez dans l&apos;atelier.
+              Transformé ici, pas ailleurs.
             </h2>
             <p className="t-body mt-6 max-w-[40ch] text-ivory/75">
-              Torréfaction, conchage, tempérage, moulage : suivez une fève de cacao jusqu&apos;à
-              l&apos;écrin, et réservez une visite commentée.
+              Des producteurs de la région de Man au torréfacteur d&apos;Azaguié, du cacaoyer à
+              la tablette : voyez comment naissent nos cafés et nos chocolats.
             </p>
             <ButtonLink href="/experience" variant="light" className="mt-9">
-              Découvrir l&apos;expérience
+              Découvrir notre savoir-faire
             </ButtonLink>
           </div>
         </div>

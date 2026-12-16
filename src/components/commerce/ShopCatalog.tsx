@@ -18,7 +18,7 @@ const sorts: { value: Sort; label: string }[] = [
   { value: "nom", label: "Nom, de A à Z" },
 ];
 
-const types: ChocolateType[] = ["noir", "lait", "blanc", "assortiment"];
+const types: ChocolateType[] = ["noir", "lait", "blanc", "cafe"];
 
 function Chip({
   active,
@@ -180,7 +180,7 @@ export function ShopCatalog({ products, collections }: { products: Product[]; co
         <div className="py-24 text-center">
           <p className="t-lead">Aucun chocolat ne correspond à ces critères.</p>
           <p className="t-small mt-3 text-cacao-soft">
-            Retirez un filtre ou essayez un autre mot, par exemple « praliné ».
+            Retirez un filtre ou essayez un autre mot, par exemple « cajou ».
           </p>
         </div>
       ) : (

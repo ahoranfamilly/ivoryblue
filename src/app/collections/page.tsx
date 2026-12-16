@@ -12,7 +12,7 @@ import { IconArrow } from "@/components/ui/Icons";
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Les quatre collections Ivoryblue : tablettes de grand cru, bonbons de chocolat, truffes roulées à la main et coffrets.",
+    "Les collections Ivoryblue : tablettes de chocolat noir, tablettes vegan au lait de cajou et cafés pure origine en capsules.",
   alternates: { canonical: "/collections" },
 };
 
@@ -24,8 +24,8 @@ export default async function CollectionsPage() {
     <PageTransition>
       <PageIntro
         kicker="Collections"
-        title="Quatre façons de travailler le cacao"
-        lead="Chaque collection a ses gestes, ses températures et son rythme. Choisissez par où commencer."
+        title="Trois façons de goûter la Côte d'Ivoire"
+        lead="Le cacao en tablettes noires ou au lait de cajou, le café en capsules. Choisissez par où commencer."
       />
 
       <div className="container-x space-y-28 pb-32 md:space-y-44 md:pb-44">

@@ -20,7 +20,7 @@ export function FavoritesList() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center py-24 text-center">
-        <Image src="/images/cut/coeurs-praline.webp" alt="" width={1000} height={1323} className="w-28 float-shadow-sm" />
+        <Image src="/images/cut/tablette-lait.webp" alt="" width={1400} height={1661} className="w-28 float-shadow-sm" />
         <p className="t-lead mt-10">Aucun chocolat dans vos favoris pour l&apos;instant.</p>
         <p className="t-small mt-3 max-w-sm text-cacao-soft">
           Touchez le cœur d&apos;un produit pour le garder ici et le retrouver plus tard.

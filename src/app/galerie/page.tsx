@@ -6,7 +6,7 @@ import { GalleryGrid } from "@/components/pages/GalleryGrid";
 
 export const metadata: Metadata = {
   title: "Galerie",
-  description: "Les chocolats Ivoryblue en images : tablettes, bonbons, truffes et coffrets photographiés à l'atelier.",
+  description: "Ivoryblue en images : tablettes de chocolat, fèves de cacao, grains de café et tasses.",
   alternates: { canonical: "/galerie" },
 };
 
@@ -16,7 +16,7 @@ export default function GalleryPage() {
       <PageIntro
         kicker="Galerie"
         title="La matière, de près"
-        lead="Cassures, brillances, poudres de cacao : ce que l'on voit avant de goûter."
+        lead="Fèves, grains, cassures et tasses : ce que l'on voit avant de goûter."
       />
       <section aria-label="Photographies" className="container-x overflow-hidden pb-40">
         <GalleryGrid images={gallery} />

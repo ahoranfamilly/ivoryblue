@@ -4,7 +4,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <div className="container-x flex min-h-[80svh] flex-col items-center justify-center pt-[var(--header-h)] text-center">
-      <Image src="/images/cut/truffe-2.webp" alt="" width={449} height={426} className="drift w-28 float-shadow" />
+      <Image src="/images/cut/tablette-noire.webp" alt="" width={1400} height={1661} className="drift w-28 float-shadow" />
       <h1 className="t-display mt-10 text-ganache">Cette page n&apos;existe pas.</h1>
       <p className="t-body mt-6 max-w-[42ch] text-cacao-soft">
         Le lien est peut-être ancien, ou le chocolat n&apos;est plus à la carte. La boutique, elle,

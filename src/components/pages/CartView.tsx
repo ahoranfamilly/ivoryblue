@@ -22,7 +22,7 @@ export function CartView() {
   if (lines.length === 0) {
     return (
       <div className="flex flex-col items-center py-24 text-center">
-        <Image src="/images/cut/truffe-1.webp" alt="" width={445} height={441} className="w-24 float-shadow-sm" />
+        <Image src="/images/cut/tablette-lait.webp" alt="" width={1400} height={1661} className="w-24 float-shadow-sm" />
         <p className="t-lead mt-10">Votre panier est vide.</p>
         <ButtonLink href="/boutique" className="mt-10">
           Voir la boutique
@@ -95,7 +95,7 @@ export function CartView() {
               <dd className="font-display text-2xl t-num">{formatPrice(subtotal + shipping)}</dd>
             </div>
           </dl>
-          <p className="t-small text-cacao-soft">Retrait gratuit à l&apos;atelier, à choisir à l&apos;étape suivante.</p>
+          <p className="t-small text-cacao-soft">Livraison à domicile à Abidjan.</p>
           <ButtonLink href="/commande" className="w-full">
             Passer commande
           </ButtonLink>

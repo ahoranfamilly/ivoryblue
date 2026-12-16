@@ -6,10 +6,10 @@ export function ComingSoon() {
   return (
     <div className="flex flex-col items-center py-24 text-center">
       <Image
-        src="/images/cut/truffe-1.webp"
+        src="/images/cut/tablette-noire.webp"
         alt=""
-        width={445}
-        height={441}
+        width={1400}
+        height={1661}
         className="h-auto w-24 float-shadow-sm"
       />
       <p className="t-h2 mt-10 text-ganache">Nos chocolats arrivent bientôt.</p>

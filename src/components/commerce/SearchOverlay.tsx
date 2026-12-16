@@ -30,7 +30,7 @@ export function searchProducts(query: string) {
   });
 }
 
-const suggestions = ["Praliné", "Noir", "Coffret", "Caramel", "Madagascar"];
+const suggestions = ["Cajou", "Noir", "Café", "Gingembre", "Arabusta"];
 
 export function SearchOverlay() {
   const { searchOpen, setSearch } = useUI();
@@ -114,8 +114,8 @@ export function SearchOverlay() {
                   </div>
                 ) : results.length === 0 ? (
                   <p className="t-body text-cacao-soft">
-                    Aucun chocolat ne correspond à « {deferred} ». Essayez une saveur (caramel,
-                    noisette) ou un type (noir, lait, blanc).
+                    Aucun chocolat ne correspond à « {deferred} ». Essayez une saveur (gingembre,
+                    café) ou un type (noir, lait, blanc).
                   </p>
                 ) : (
                   <>

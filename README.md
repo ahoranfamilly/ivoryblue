@@ -1,4 +1,4 @@
-# Ivoryblue — maison de chocolat
+# Ivoryblue — café et chocolat de Côte d'Ivoire
 
 Site e-commerce haut de gamme : vitrine immersive, catalogue filtrable, fiches produits, favoris, panier et prise de commande.
 
@@ -71,11 +71,16 @@ Le site est fonctionnel de bout en bout, mais trois points dépendent de service
 
 ## Contenus à remplacer
 
-Les textes (histoire, dates, adresse, prix, recettes) sont des contenus de démonstration rédigés pour la maquette : remplacez-les par les vôtres dans `src/config/site.ts`, `src/data/` et les pages concernées.
+Les textes reprennent les informations publiques sur Ivoryblue (gamme et prix publiés sur ivorybluecafe.com, articles de presse, annuaires d'Abidjan). À vérifier ou compléter :
+
+- **Coordonnées** (`src/config/site.ts`) : la boutique est en salle d'embarquement de l'aéroport ; e-mail, téléphone et horaires sont vides, donc masqués ; aucun réseau social n'est renseigné.
+- **Produits** (`src/data/products.ts`) : poids des tablettes, ingrédients complets, prix du Caramelo (3 000 ou 3 500 F CFA selon les pages), compatibilité des capsules.
+- **Livraison** (`src/config/site.ts`, `shipping`) : 5 000 F CFA, offerte dès 50 000 F CFA ; montants à confirmer.
+- **Histoire** (`src/app/notre-histoire/page.tsx`) : dates issues de la presse (2014 à 2025).
 
 ## Images
 
-Les photographies proviennent d'[Unsplash](https://unsplash.com) (licence Unsplash, usage commercial autorisé). Les chocolats détourés et les coffrets ont été produits à partir de ces photographies. Remplacez-les par vos propres prises de vue en gardant les mêmes noms de fichiers dans `public/images/`.
+Les photographies proviennent d'[Unsplash](https://unsplash.com) (licence Unsplash, usage commercial autorisé). Ce sont des images d'illustration, pas les produits Ivoryblue : les visuels détourés (tablettes, fèves, espresso) ont été produits à partir de ces photographies. Remplacez-les par les photos des vrais emballages en gardant les mêmes noms de fichiers dans `public/images/`.
 
 ## Accessibilité et performances
 

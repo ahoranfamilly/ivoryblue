@@ -11,7 +11,6 @@ import { useStoresHydrated } from "@/components/layout/StoreHydration";
 import { Field, Input, inputClass } from "@/components/ui/Field";
 import { Button, ButtonLink } from "@/components/ui/Button";
 
-type Method = "livraison" | "retrait";
 
 export const LAST_ORDER_KEY = "ivoryblue-derniere-commande";
 
@@ -28,13 +27,12 @@ export function CheckoutForm() {
   const router = useRouter();
   const hydrated = useStoresHydrated();
   const { lines, clear } = useCart();
-  const [method, setMethod] = useState<Method>("livraison");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
 
   const subtotal = cartSubtotal(lines);
-  const shipping = method === "retrait" || subtotal >= site.shipping.freeFrom ? 0 : site.shipping.flat;
+  const shipping = subtotal >= site.shipping.freeFrom ? 0 : site.shipping.flat;
 
   if (!hydrated) return <div className="min-h-[40vh]" aria-busy="true" />;
 
@@ -63,9 +61,9 @@ export function CheckoutForm() {
         phone: get("phone"),
       },
       delivery: {
-        method,
+        method: "livraison",
         address: get("address"),
-        postalCode: get("postalCode"),
+        commune: get("commune"),
         city: get("city"),
       },
       note: get("note"),
@@ -126,61 +124,25 @@ export function CheckoutForm() {
 
         <fieldset>
           <legend className="t-h2 text-ganache">Réception</legend>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {(
-              [
-                { value: "livraison", title: "Livraison à domicile", text: subtotal >= site.shipping.freeFrom ? "Offerte, sous 48 heures" : `${formatPrice(site.shipping.flat)}, sous 48 heures` },
-                { value: "retrait", title: "Retrait à l'atelier", text: "Gratuit, le jour même" },
-              ] as const
-            ).map((o) => (
-              <label
-                key={o.value}
-                className={`cursor-pointer border p-5 transition-colors duration-500 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ivoryblue ${
-                  method === o.value ? "border-cacao bg-cream" : "border-cacao/20 hover:border-cacao/50"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="method"
-                  value={o.value}
-                  checked={method === o.value}
-                  onChange={() => setMethod(o.value)}
-                  className="sr-only"
-                />
-                <span className="flex items-center gap-3">
-                  <span
-                    aria-hidden
-                    className={`grid h-4 w-4 place-items-center rounded-full border ${method === o.value ? "border-cacao" : "border-cacao/40"}`}
-                  >
-                    {method === o.value && <span className="h-2 w-2 rounded-full bg-cacao" />}
-                  </span>
-                  <span className="t-label">{o.title}</span>
-                </span>
-                <span className="t-small mt-2 block pl-7 text-cacao-soft">{o.text}</span>
-              </label>
-            ))}
+          <p className="t-small mt-4 text-cacao-soft">
+            Livraison à domicile à Abidjan,{" "}
+            {subtotal >= site.shipping.freeFrom
+              ? "offerte pour cette commande."
+              : `${formatPrice(site.shipping.flat)}, offerte dès ${formatPrice(site.shipping.freeFrom)} d'achat.`}
+          </p>
+          <div className="mt-8 grid gap-8 sm:grid-cols-6">
+            <Field label="Adresse" className="sm:col-span-6" error={errors["delivery.address"]}>
+              {(p) => <Input {...p} name="address" autoComplete="street-address" />}
+            </Field>
+            <Field label="Commune" className="sm:col-span-3" error={errors["delivery.commune"]}>
+              {(p) => <Input {...p} name="commune" autoComplete="address-level3" placeholder="Cocody, Marcory…" />}
+            </Field>
+            <Field label="Ville" className="sm:col-span-3" error={errors["delivery.city"]}>
+              {(p) => <Input {...p} name="city" autoComplete="address-level2" />}
+            </Field>
           </div>
 
-          {method === "livraison" ? (
-            <div className="mt-8 grid gap-8 sm:grid-cols-6">
-              <Field label="Adresse" className="sm:col-span-6" error={errors["delivery.address"]}>
-                {(p) => <Input {...p} name="address" autoComplete="street-address" />}
-              </Field>
-              <Field label="Code postal" className="sm:col-span-2" error={errors["delivery.postalCode"]}>
-                {(p) => <Input {...p} name="postalCode" inputMode="numeric" autoComplete="postal-code" maxLength={5} />}
-              </Field>
-              <Field label="Ville" className="sm:col-span-4" error={errors["delivery.city"]}>
-                {(p) => <Input {...p} name="city" autoComplete="address-level2" />}
-              </Field>
-            </div>
-          ) : (
-            <p className="t-small mt-6 text-cacao-soft">
-              À retirer à l&apos;atelier, à {site.contact.address.join(", ")}, aux horaires d&apos;ouverture. Nous vous
-              écrivons dès que la commande est prête.
-            </p>
-          )}
-
-          <Field label="Un mot pour l'atelier (facultatif)" className="mt-8" hint="Message à glisser dans un coffret, contrainte de livraison…">
+          <Field label="Un mot pour nous (facultatif)" className="mt-8" hint="Message à joindre à un cadeau, contrainte de livraison…">
             {(p) => <textarea {...p} name="note" rows={3} maxLength={500} className={`${inputClass} resize-y`} />}
           </Field>
         </fieldset>
@@ -209,7 +171,7 @@ export function CheckoutForm() {
               <dd className="t-num">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-cacao-soft">{method === "retrait" ? "Retrait à l'atelier" : "Livraison"}</dt>
+              <dt className="text-cacao-soft">Livraison</dt>
               <dd className="t-num">{shipping === 0 ? "Offert" : formatPrice(shipping)}</dd>
             </div>
             <div className="flex justify-between border-t border-cacao/15 pt-3">

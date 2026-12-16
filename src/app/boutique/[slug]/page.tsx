@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
   };
 
   const facts = [
-    { label: "Chocolat", value: typeLabels[product.type] },
+    { label: product.type === "cafe" ? "Gamme" : "Chocolat", value: typeLabels[product.type] },
     product.cacao && { label: "Cacao", value: product.cacao },
     product.origin && { label: "Origine", value: product.origin },
     { label: "Format", value: product.format },
@@ -119,7 +119,7 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
               <AccordionItem title="Description" open>
                 <p>{product.description}</p>
               </AccordionItem>
-              <AccordionItem title="Notes de dégustation">
+              <AccordionItem title="Saveurs">
                 <ul className="flex flex-wrap gap-2">
                   {product.notes.map((n) => (
                     <li key={n} className="rounded-full border border-cacao/20 px-3 py-1 text-cacao">
@@ -130,14 +130,21 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
                 {product.pairing && <p className="mt-4">À marier avec : {product.pairing}</p>}
               </AccordionItem>
               <AccordionItem title="Ingrédients et allergènes">
-                <p>{product.ingredients}</p>
-                <p className="mt-3">{product.allergens}</p>
+                {product.ingredients && <p className="mb-3">{product.ingredients}</p>}
+                {product.allergens && <p className="mb-3">{product.allergens}</p>}
+                <p>
+                  La liste complète des ingrédients et des allergènes figure sur l&apos;emballage. Pour
+                  toute question, écrivez-nous.
+                </p>
               </AccordionItem>
               <AccordionItem title="Conservation et livraison">
-                <p>{product.conservation}</p>
+                <p>
+                  {product.conservation ??
+                    "À conserver au sec, à l'abri de la chaleur et de la lumière."}
+                </p>
                 <p className="mt-3">
-                  Expédié sous 48 heures en emballage isotherme. Livraison offerte dès{" "}
-                  {formatPrice(site.shipping.freeFrom)} d&apos;achat, retrait gratuit à l&apos;atelier.
+                  Livraison à domicile à Abidjan, offerte dès {formatPrice(site.shipping.freeFrom)}{" "}
+                  d&apos;achat.
                 </p>
               </AccordionItem>
             </div>

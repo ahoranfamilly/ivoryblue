@@ -27,7 +27,7 @@ const jost = Jost({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, maison de chocolat`,
+    default: `${site.name}, café et chocolat de Côte d'Ivoire`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    title: `${site.name}, maison de chocolat`,
+    title: `${site.name}, café et chocolat de Côte d'Ivoire`,
     description: site.description,
     images: [
       {
-        url: "/images/photo/coffret-ouvert.jpg",
-        width: 1800,
-        height: 2249,
-        alt: "Coffret de bonbons Ivoryblue",
+        url: "/images/photo/tablette-feves.jpg",
+        width: 1600,
+        height: 2400,
+        alt: "Tablette de chocolat noir parmi des fèves de cacao",
       },
     ],
   },
@@ -59,9 +59,11 @@ const organization = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  email: site.contact.email,
+  ...(site.contact.email && { email: site.contact.email }),
+  ...(site.contact.phone && { telephone: site.contact.phone }),
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Aéroport international Félix-Houphouët-Boigny, salle d'embarquement",
     addressLocality: "Abidjan",
     addressCountry: "CI",
   },

@@ -11,53 +11,53 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Notre histoire",
   description:
-    "L'histoire d'Ivoryblue, maison de chocolat fondée dans un ancien atelier de reliure d'Abidjan : nos origines, nos fèves et nos valeurs.",
+    "L'histoire d'Ivoryblue : le premier espresso 100 % ivoirien, lancé à Abidjan en 2016, puis des tablettes de chocolat faites en Côte d'Ivoire, de l'arbre à la tablette.",
   alternates: { canonical: "/notre-histoire" },
 };
 
 const timeline: TimelineEntry[] = [
   {
-    year: "2009",
-    title: "Un atelier de reliure devient chocolaterie",
-    text: "Trois tables de marbre, une tempéreuse d'occasion et une vitrine sur la rue. Les premières truffes sont vendues au poids, le samedi matin.",
+    year: "2014",
+    title: "Le projet commence",
+    text: "André Braud-Mensah, ingénieur en télécommunications, se lance un défi : produire en Côte d'Ivoire un café torréfié sur place, au lieu d'exporter des grains bruts.",
   },
   {
-    year: "2012",
-    title: "Le premier voyage à Madagascar",
-    text: "Nous rencontrons la coopérative du Sambirano avec laquelle nous travaillons toujours. Depuis, nous achetons nos fèves en direct, au-dessus du cours.",
+    year: "2015",
+    title: "Augurindustrie voit le jour",
+    text: "André Braud-Mensah fonde Augurindustrie, la société qui porte la marque Ivoryblue.",
   },
   {
     year: "2016",
-    title: "La torréfaction à l'atelier",
-    text: "Un petit torréfacteur à tambour s'installe au fond de l'atelier. Chaque origine est désormais torréfiée séparément, à sa propre courbe.",
+    title: "Le premier espresso 100 % ivoirien",
+    text: "Ivoryblue lance ses capsules : du Robusta et de l'Arabusta de la région des Montagnes, torréfiés à Azaguié.",
   },
   {
-    year: "2020",
-    title: "Le coffret Signature",
-    text: "Neuf bonbons, un livret, un ordre de dégustation. Le coffret devient la manière la plus simple de découvrir la maison.",
+    year: "2018",
+    title: "La dosette d'Arabusta",
+    text: "Ivoryblue lance la première dosette de café Arabusta : biodégradable, elle s'utilise sans machine.",
   },
   {
-    year: "2024",
-    title: "L'atelier ouvre ses portes",
-    text: "Le samedi matin, nous accueillons désormais de petits groupes pour suivre une fève jusqu'à l'écrin.",
+    year: "2025",
+    title: "Le chocolat à l'honneur",
+    text: "À l'occasion du Salon du chocolat de Paris, France 24 consacre un reportage au chocolat Ivoryblue, fait en Côte d'Ivoire du cacaoyer à la tablette.",
   },
 ];
 
 const values = [
   {
     title: "La source",
-    text: "Nous connaissons chaque plantation dont nous travaillons les fèves, et nous la payons au juste prix.",
-    image: { src: "/images/cut/feve-noire.webp", w: 437, h: 429 },
+    text: "Nos cafés sont achetés directement aux producteurs de la région des Montagnes. Notre cacao est ivoirien.",
+    image: { src: "/images/cut/tablette-noire.webp", w: 1400, h: 1661 },
   },
   {
-    title: "Le temps",
-    text: "Soixante-douze heures de conchage, vingt-quatre heures de repos pour une ganache. Nous ne raccourcissons rien.",
-    image: { src: "/images/cut/truffe-3.webp", w: 431, h: 444 },
+    title: "Le végétal",
+    text: "Nos tablettes sont entièrement végétales : le lait y vient d'amandes de noix de cajou certifiées bio et Fair Trade.",
+    image: { src: "/images/cut/tablette-lait.webp", w: 1400, h: 1661 },
   },
   {
-    title: "La main",
-    text: "Chaque bonbon est moulé, rempli, scellé et décoré à la main, par l'équipe de six personnes qui compose l'atelier.",
-    image: { src: "/images/cut/filigrane.webp", w: 453, h: 420 },
+    title: "Le pays",
+    text: "Torréfaction à Azaguié, tablettes faites en Côte d'Ivoire : ce qui pousse ici est transformé ici.",
+    image: { src: "/images/cut/espresso.webp", w: 709, h: 683 },
   },
 ];
 
@@ -66,16 +66,16 @@ export default function StoryPage() {
     <PageTransition>
       <PageIntro
         kicker="Notre histoire"
-        title="Une maison, une seule exigence : le goût juste"
-        floater={{ src: "/images/cut/truffe-2.webp", w: 449, h: 426 }}
+        title="Ivoirien, du grain à la tasse"
+        floater={{ src: "/images/cut/tablette-blanche.webp", w: 1300, h: 1559 }}
       />
 
       <section aria-labelledby="nom-titre" className="container-x grid items-center gap-14 pb-32 md:grid-cols-12 md:pb-44">
         <div className="md:col-span-6">
           <ZoomReveal className="aspect-[4/5]">
             <Image
-              src="/images/photo/tablette-feves.jpg"
-              alt="Tablette de chocolat noir posée parmi des fèves de cacao"
+              src="/images/photo/grains-bol.jpg"
+              alt="Bol rempli de grains de café torréfiés"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
@@ -84,18 +84,19 @@ export default function StoryPage() {
         </div>
         <div className="md:col-span-5 md:col-start-8">
           <RevealText id="nom-titre" className="t-h1 text-ganache">
-            Pourquoi Ivoryblue
+            L&apos;idée de départ
           </RevealText>
           <div className="t-body mt-8 space-y-5 text-cacao-soft">
             <p>
-              L&apos;ivoire, c&apos;est la couleur du beurre de cacao pur, la matière la plus
-              précieuse de la fève. Le bleu, c&apos;est celui de l&apos;heure où nous commençons
-              le tempérage, avant l&apos;aube, quand l&apos;atelier est encore frais.
+              La Côte d&apos;Ivoire cultive le café et le cacao, mais une grande part de ses grains
+              partait sans être transformée. C&apos;était le cas de l&apos;Arabusta, un café mis au
+              point par le Centre national de recherche agronomique ivoirien.
             </p>
             <p>
-              Depuis 2009, nous travaillons ainsi : tôt, lentement, et en petite quantité. Nous
-              préférons manquer d&apos;un chocolat en fin de journée plutôt que d&apos;en préparer
-              trop à l&apos;avance.
+              André Braud-Mensah a voulu faire l&apos;inverse. Ivoryblue achète ses grains
+              directement aux producteurs des Montagnes de l&apos;ouest, les torréfie à Azaguié et
+              les conditionne en capsules. Le cacao a suivi le même chemin : nos tablettes sont
+              faites en Côte d&apos;Ivoire, de l&apos;arbre à la tablette.
             </p>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default function StoryPage() {
       <section aria-labelledby="frise-titre" className="bg-cream/60 py-28 md:py-40">
         <div className="container-x">
           <RevealText id="frise-titre" className="t-display mb-20 max-w-[14ch] text-ganache md:mb-28">
-            Quinze ans d&apos;atelier
+            Les grandes étapes
           </RevealText>
           <Timeline entries={timeline} />
         </div>
@@ -135,7 +136,7 @@ export default function StoryPage() {
               Voir la boutique
             </ButtonLink>
             <ButtonLink href="/experience" variant="outline-light">
-              Visiter l&apos;atelier
+              Notre savoir-faire
             </ButtonLink>
           </div>
         </div>

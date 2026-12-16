@@ -5,9 +5,9 @@
  * toucher aux composants.
  */
 
-export type ChocolateType = "noir" | "lait" | "blanc" | "assortiment";
+export type ChocolateType = "noir" | "lait" | "blanc" | "cafe";
 
-export type CollectionSlug = "grands-crus" | "bonbons" | "truffes" | "coffrets";
+export type CollectionSlug = "noirs" | "lait-de-cajou" | "cafes";
 
 export interface Collection {
   slug: CollectionSlug;
@@ -31,9 +31,10 @@ export interface Product {
   summary: string;
   description: string;
   notes: string[];
-  ingredients: string;
-  allergens: string;
-  conservation: string;
+  /** Facultatifs : sans information sûre, la fiche renvoie à l'emballage. */
+  ingredients?: string;
+  allergens?: string;
+  conservation?: string;
   pairing?: string;
   image: string; // visuel détouré principal
   gallery: string[]; // photographies complémentaires
@@ -74,9 +75,9 @@ export interface Order {
     phone?: string;
   };
   delivery: {
-    method: "livraison" | "retrait";
+    method: "livraison";
     address?: string;
-    postalCode?: string;
+    commune?: string;
     city?: string;
   };
   note?: string;

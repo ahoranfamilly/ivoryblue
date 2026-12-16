@@ -7,7 +7,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { TextLink } from "@/components/ui/Button";
 
 const text =
-  "Nous ne faisons qu'une chose : du chocolat. Nous choisissons nos fèves sur place, nous les torréfions nous-mêmes, et nous laissons à chaque recette le temps dont elle a besoin. Rien n'est pressé chez Ivoryblue, pas même la dégustation.";
+  "La Côte d'Ivoire cultive le cacao et le café ; trop souvent, elle les exporte sans les transformer. Ivoryblue fait l'inverse : nos cafés sont torréfiés à Azaguié, notre cacao devient tablette sans quitter le pays, et ce que nous servons à Abidjan est ivoirien du grain à la tasse.";
 
 /** Le texte s'éclaire mot à mot au rythme du défilement, comme on lit à voix basse. */
 export function Manifesto() {
@@ -43,10 +43,10 @@ export function Manifesto() {
   return (
     <section ref={root} aria-label="Notre manière de faire" className="relative overflow-hidden py-32 md:py-48">
       <Parallax speed={-60} rotate={30} className="pointer-events-none absolute -left-6 top-10 w-24 md:left-[3%] md:w-32">
-        <Image src="/images/cut/truffe-1.webp" alt="" width={445} height={441} className="float-shadow-sm" />
+        <Image src="/images/cut/tablette-blanche.webp" alt="" width={1300} height={1559} className="float-shadow-sm" />
       </Parallax>
       <Parallax speed={-120} rotate={-40} className="pointer-events-none absolute -right-4 bottom-16 w-20 md:right-[8%] md:w-28">
-        <Image src="/images/cut/ganache-noire.webp" alt="" width={508} height={482} className="float-shadow-sm" style={{ filter: "blur(1.5px)" }} />
+        <Image src="/images/cut/tablette-lait.webp" alt="" width={1400} height={1661} className="float-shadow-sm" style={{ filter: "blur(1.5px)" }} />
       </Parallax>
 
       <div className="container-x">

@@ -18,19 +18,18 @@ export const checkoutSchema = z
       phone: z.string().trim().max(30).optional().or(z.literal("")),
     }),
     delivery: z.object({
-      method: z.enum(["livraison", "retrait"]),
+      method: z.literal("livraison"),
       address: z.string().trim().max(160).optional().or(z.literal("")),
-      postalCode: z.string().trim().max(10).optional().or(z.literal("")),
+      commune: z.string().trim().max(80).optional().or(z.literal("")),
       city: z.string().trim().max(80).optional().or(z.literal("")),
     }),
     note: z.string().trim().max(500).optional().or(z.literal("")),
   })
   .superRefine((data, ctx) => {
-    if (data.delivery.method !== "livraison") return;
     if (!data.delivery.address)
       ctx.addIssue({ code: "custom", path: ["delivery", "address"], message: "Indiquez l'adresse de livraison." });
-    if (!data.delivery.postalCode || !/^\d{5}$/.test(data.delivery.postalCode))
-      ctx.addIssue({ code: "custom", path: ["delivery", "postalCode"], message: "Le code postal compte 5 chiffres." });
+    if (!data.delivery.commune)
+      ctx.addIssue({ code: "custom", path: ["delivery", "commune"], message: "Indiquez la commune, par exemple Cocody." });
     if (!data.delivery.city)
       ctx.addIssue({ code: "custom", path: ["delivery", "city"], message: "Indiquez la ville." });
   });
@@ -40,7 +39,7 @@ export type CheckoutInput = z.infer<typeof checkoutSchema>;
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Indiquez votre nom.").max(80),
   email: z.email("Indiquez une adresse e-mail valide, par exemple nom@domaine.fr."),
-  subject: z.enum(["commande", "atelier", "entreprise", "autre"]),
+  subject: z.enum(["commande", "revendeur", "entreprise", "autre"]),
   message: z
     .string()
     .trim()
